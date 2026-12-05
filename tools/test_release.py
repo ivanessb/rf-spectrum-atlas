@@ -32,6 +32,21 @@ class ReleaseTests(unittest.TestCase):
  def test_no_staging_inside_source_tree(self):
   with self.assertRaises(ValueError):stage(ROOT/'__must_not_create__','https://example.invalid/')
   self.assertFalse((ROOT/'__must_not_create__').exists())
+ def test_brand_asset(self):
+  manifest=json.loads((self.dest/'manifest.webmanifest').read_text());self.assertTrue(any(x['src']=='assets/atlas-mark.svg' and x['type']=='image/svg+xml' for x in manifest['icons']))
+  self.assertTrue((self.dest/'assets/atlas-mark.svg').is_file());self.assertIn('assets/atlas-mark.svg',(self.dest/'sw.js').read_text())
+ def test_static_accessibility_basics(self):
+  class Audit(HTMLParser):
+   def __init__(self):super().__init__();self.ids=set();self.h1=0;self.duplicates=[];self.missing_alt=0
+   def handle_starttag(self,tag,attrs):
+    a=dict(attrs)
+    if tag=='h1':self.h1+=1
+    if tag=='img' and 'alt' not in a:self.missing_alt+=1
+    if 'id' in a:
+     if a['id'] in self.ids:self.duplicates.append(a['id'])
+     self.ids.add(a['id'])
+  for p in pages(self.dest):
+   parser=Audit();parser.feed(p.read_text());self.assertEqual(parser.h1,1,p);self.assertFalse(parser.duplicates,p);self.assertFalse(parser.missing_alt,p)
  def test_preview_coverage_notice(self):
   page=(self.dest/'index.html').read_text();self.assertIn('Preview release · curated data, not a complete allocation register.',page);self.assertEqual(page.count('<!-- release:coverage -->'),1)
 
