@@ -1,0 +1,222 @@
+id,title,low_hz,high_hz,category,status,scope,sources
+vlf,VLF,20000,30000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+lf,LF,30000,300000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+msf60,MSF time signal,60000,60000,Scientific,Selected frequency reference,Romania / Region 1,TNABF;EFIS
+time-lf,LF standard time signals,60000,77500,Scientific,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+dcf77,DCF77 time signal,77500,77500,Scientific,Selected frequency reference,Romania / Region 1,TNABF;EFIS
+2200m,2200 m,135700,137800,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+longwave,Long-wave broadcasting,148500,283500,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+mf,MF,300000,3000000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+630m,630 m,472000,479000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+navtex-490,NAVTEX 490 kHz,490000,490000,Maritime,Broadcast centre,International reference / national rules apply,NAVTEX
+navtex,NAVTEX / maritime MF,490000,518000,Maritime,Illustrative service range,Romania / Region 1,NAVTEX
+navtex-518,NAVTEX 518 kHz,518000,518000,Maritime,Broadcast centre,International reference / national rules apply,NAVTEX
+mediumwave,Medium-wave broadcasting,526500,1606500,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+160m,160 m,1810000,2000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-160m,FT8 · 160m,1840000,1840000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+marine-hf,Maritime MF/HF,2000000,30000000,Maritime,Illustrative service range,Romania / Region 1,MARHF
+gmdss-voice-0,GMDSS VOICE · 2182 kHz,2182000,2182000,Maritime,International distress reference,International reference / national rules apply,MARHF
+gmdss-dsc-0,GMDSS DSC · 2187.5 kHz,2187500,2187500,Maritime,International distress reference,International reference / national rules apply,MARHF
+hf,HF,3000000,30000000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+80m,80 m,3500000,3800000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-80m,FT8 · 80m,3573000,3573000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ham-emergency-3705000,Amateur emergency communication reference,3705000,3705000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+ham-emergency-3760000,Amateur emergency communication reference,3760000,3760000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+gmdss-voice-1,GMDSS VOICE · 4125 kHz,4125000,4125000,Maritime,International distress reference,International reference / national rules apply,MARHF
+gmdss-dsc-1,GMDSS DSC · 4207.5 kHz,4207500,4207500,Maritime,International distress reference,International reference / national rules apply,MARHF
+navtex-4209,NAVTEX 4209.5 kHz,4209500,4209500,Maritime,Broadcast centre,International reference / national rules apply,NAVTEX
+60m,60 m,5351500,5366500,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+shortwave49,49 m shortwave broadcast,5900000,6200000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+gmdss-voice-2,GMDSS VOICE · 6215 kHz,6215000,6215000,Maritime,International distress reference,International reference / national rules apply,MARHF
+gmdss-dsc-2,GMDSS DSC · 6312 kHz,6312000,6312000,Maritime,International distress reference,International reference / national rules apply,MARHF
+40m,40 m,7000000,7200000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-40m,FT8 · 40m,7074000,7074000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ham-emergency-7110000,Amateur emergency communication reference,7110000,7110000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+shortwave41,41 m shortwave broadcast,7200000,7450000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+gmdss-voice-3,GMDSS VOICE · 8291 kHz,8291000,8291000,Maritime,International distress reference,International reference / national rules apply,MARHF
+gmdss-dsc-3,GMDSS DSC · 8414.5 kHz,8414500,8414500,Maritime,International distress reference,International reference / national rules apply,MARHF
+shortwave31,31 m shortwave broadcast,9400000,9900000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+30m,30 m,10100000,10150000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-30m,FT8 · 30m,10136000,10136000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+shortwave25,25 m shortwave broadcast,11600000,12100000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+gmdss-voice-4,GMDSS VOICE · 12290 kHz,12290000,12290000,Maritime,International distress reference,International reference / national rules apply,MARHF
+gmdss-dsc-4,GMDSS DSC · 12577 kHz,12577000,12577000,Maritime,International distress reference,International reference / national rules apply,MARHF
+nfc,NFC / HF RFID,13553000,13567000,Industrial & SRD,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+shortwave22,22 m shortwave broadcast,13570000,13870000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+20m,20 m,14000000,14350000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-20m,FT8 · 20m,14074000,14074000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ham-emergency-14300000,Amateur emergency communication reference,14300000,14300000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+shortwave19,19 m shortwave broadcast,15100000,15800000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+gmdss-voice-5,GMDSS VOICE · 16420 kHz,16420000,16420000,Maritime,International distress reference,International reference / national rules apply,MARHF
+gmdss-dsc-5,GMDSS DSC · 16804.5 kHz,16804500,16804500,Maritime,International distress reference,International reference / national rules apply,MARHF
+shortwave16,16 m shortwave broadcast,17480000,17900000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+17m,17 m,18068000,18168000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-17m,FT8 · 17m,18100000,18100000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ham-emergency-18160000,Amateur emergency communication reference,18160000,18160000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+15m,15 m,21000000,21450000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-15m,FT8 · 15m,21074000,21074000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ham-emergency-21360000,Amateur emergency communication reference,21360000,21360000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+shortwave13,13 m shortwave broadcast,21450000,21850000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+12m,12 m,24890000,24990000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-12m,FT8 · 12m,24915000,24915000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ism27,27 MHz ISM,26957000,27283000,Industrial & SRD,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+cb,CB radio – 40 channels,26960000,27410000,Personal radio,Harmonised interface / channel plan,Romania / Region 1,CB;SRD
+10m,10 m,28000000,29700000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;HF;FT8;HF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-10m,FT8 · 10m,28074000,28074000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ham-emergency-28360000,Amateur emergency communication reference,28360000,28360000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+land-vhf,VHF land mobile overview,30000000,87500000,Fixed & mobile,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+vhf,VHF,30000000,300000000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+6m,6 m,50000000,52000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;FT8;VHF2020;ANCOM139;ANCOM139TEXT;CALLBOOK
+ft8-6m,FT8 · 6m,50313000,50313000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+4m,4 m,70000000,70300000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;VHF2020;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+fm,FM broadcast,87500000,108000000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+air-vor,VOR navigation channels,108000000,117950000,Aviation,Selected system frequency / span,International reference / national rules apply,FAANAV
+vor,VOR / ILS navigation context,108000000,117975000,Aviation,Technical overview,International technical reference,FAANAV;FAAILS
+air-ils-localizer,ILS localizer,108100000,111950000,Aviation,Selected system frequency / span,International reference / national rules apply,FAAILS
+airband,Civil aviation voice,117975000,137000000,Aviation,Technical allocation reference,ICAO / European reference,AIRAIXM;AIR833
+air-guard,Aeronautical emergency reference,121500000,121500000,Aviation,Selected system frequency / span,International reference / national rules apply,AIRSAFE
+air-sar,Aeronautical SAR auxiliary,123100000,123100000,Aviation,Selected system frequency / span,International reference / national rules apply,AIRSAFE
+air-vdl,European VDL data link context,136700000,136975000,Aviation,Selected system frequency / span,International reference / national rules apply,AIR833
+air-vdl-csc,VDL Mode 2 common signalling channel,136975000,136975000,Aviation,Selected system frequency / span,International reference / national rules apply,AIRVDL
+weather-sat,VHF satellite downlink overview,137000000,138000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+2m,2 m,144000000,146000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;FT8;VHF2020;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-144050000,2m CW activity centre,144050000,144050000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+ft8-2m,FT8 · 2m,144174000,144174000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+ssb-call-2m,2 m SSB calling,144300000,144300000,Amateur radio,Selected frequency reference,Romania / Region 1,VHF;ROHAM;VHF2020
+activity-144500000,2m SSTV activity centre,144500000,144500000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+activity-144600000,2m RTTY / data activity centre,144600000,144600000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+aprs-eu,European APRS activity,144800000,144800000,Amateur radio,Selected frequency reference,Romania / Region 1,VHF;ROHAM;VHF2020
+ham-emergency-145225000,Amateur emergency communication reference,145225000,145225000,Amateur radio,National recommendation (2022),Romania / Region 1,ANCOM139;ANCOM139TEXT
+activity-145375000,2m Digital voice activity centre,145375000,145375000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+fm-call-2m,2 m FM calling,145500000,145500000,Amateur radio,Selected frequency reference,Romania / Region 1,VHF;ROHAM;VHF2020
+land-mobile,Land mobile VHF overview,146000000,174000000,Fixed & mobile,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+marine-vhf,Marine VHF,156000000,162050000,Maritime,Illustrative service range,Romania / Region 1,MARVHF;VDES2026
+vdes,VHF Data Exchange System (VDES),156025000,162025000,Maritime,Technical reference,International reference / national rules apply,VDES2026
+marine-ch01,Marine VHF channel 01,156050000,156050000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch06,Marine VHF channel 06,156300000,156300000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch70,Marine VHF channel 70,156525000,156525000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch11,Marine VHF channel 11,156550000,156550000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch71,Marine VHF channel 71,156575000,156575000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch12,Marine VHF channel 12,156600000,156600000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch72,Marine VHF channel 72,156625000,156625000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch13,Marine VHF channel 13,156650000,156650000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch73,Marine VHF channel 73,156675000,156675000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch14,Marine VHF channel 14,156700000,156700000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch74,Marine VHF channel 74,156725000,156725000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch16,Marine VHF channel 16,156800000,156800000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch77,Marine VHF channel 77,156875000,156875000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch18,Marine VHF channel 18,156900000,156900000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch78,Marine VHF channel 78,156925000,156925000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch01-coast,Marine VHF channel 01 · coast,160650000,160650000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch18-coast,Marine VHF channel 18 · coast,161500000,161500000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+marine-ch78-coast,Marine VHF channel 78 · coast,161525000,161525000,Maritime,International channel centre,International reference / national rules apply,MARVHF
+ais-1,AIS 1,161975000,161975000,Maritime,International channel centre,International reference / national rules apply,AIS2026
+ais,AIS,161975000,162025000,Maritime,Illustrative service range,Romania / Region 1,AIS2026
+ais-2,AIS 2,162025000,162025000,Maritime,International channel centre,International reference / national rules apply,AIS2026
+dab,VHF Band III / DAB+,174000000,230000000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+military-air,Government / military aeronautical context,225000000,400000000,Military & government,Public tuning range,European public technical context,AIRUHF
+uhf,UHF,300000000,3000000000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+air-ils-glideslope,ILS glide slope,329150000,335000000,Aviation,Selected system frequency / span,International reference / national rules apply,FAAILS
+ppdr-context,Digital PPDR harmonisation context,380000000,470000000,Emergency & safety,Harmonisation scope,CEPT reference / national rules apply,PPDR
+meteo,Meteorological aids overview,400000000,406000000,Scientific,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+bbppdr-400,Broadband PPDR · 400 MHz context,400000000,470000000,Emergency & safety,Broad contextual envelope,CEPT context / national rules apply,BBPPDR
+beacons,406 MHz distress beacons,406000000,406100000,Emergency & safety,Safety system reference,International reference,SARSAT
+70cm,70 cm,431200000,440000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;FT8;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-432050000,70cm CW activity centre,432050000,432050000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+ft8-70cm,FT8 · 70cm,432174000,432174000,Amateur radio,Selected software convention,International convention / national rules apply,WSJTX;HF;VHF
+activity-432200000,70cm SSB activity centre,432200000,432200000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+activity-432500000,70cm APRS activity centre,432500000,432500000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+lora433,433 MHz SRD / LoRa,433050000,434790000,LoRa & IoT,Interface reference,Romania / Region 1,SRD;CEPTSRD;ROHAM;EU2025
+srd-433-basic,SRD 433.05–434.79 MHz · 1 mW ERP,433050000,434790000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+srd-433-duty,SRD 433.05–434.79 MHz · 10 mW ERP,433050000,434790000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+lorawan-ref-433175000,LoRaWAN EU433 · 433.175 MHz,433175000,433175000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;EU2025
+lorawan-ref-433375000,LoRaWAN EU433 · 433.375 MHz,433375000,433375000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;EU2025
+activity-433400000,70cm SSTV activity centre,433400000,433400000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+activity-433450000,70cm Digital voice activity centre,433450000,433450000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+fm-call-70cm,70 cm FM calling,433500000,433500000,Amateur radio,Selected frequency reference,Romania / Region 1,VHF;ROHAM
+lorawan-ref-433575000,LoRaWAN EU433 · 433.575 MHz,433575000,433575000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;EU2025
+lora-aprs,Amateur LoRa APRS (example),433775000,433900000,Amateur radio,Community convention,Austria example / Romania not assigned,APRS;VHF;ROHAM
+meshtastic433,Meshtastic EU433 default,433875000,433875000,LoRa & IoT,Protocol reference,EU software profile / verify local rules,MESHTASTIC;EU2025;SRD;MTSET
+srd-434-narrow,SRD 434.04–434.79 MHz · 10 mW ERP,434040000,434790000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+lorawan-ref-434665000,LoRaWAN EU433 · 434.665 MHz,434665000,434665000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;EU2025
+land-uhf,UHF land mobile overview,440000000,470000000,Fixed & mobile,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+pmr446,PMR446 – 16 analogue channels,446000000,446200000,Personal radio,Harmonised interface / channel plan,Romania / Region 1,PMR;SRD;EU2025
+dvbt,UHF terrestrial TV,470000000,694000000,Broadcasting,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+mobile700,700 MHz mobile broadband,694000000,790000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+bbppdr-700,Broadband PPDR · 700 MHz context,698000000,791000000,Emergency & safety,Broad contextual envelope,CEPT context / national rules apply,BBPPDR
+lte20dl,LTE Band 20 downlink,791000000,821000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+lte20ul,LTE Band 20 uplink,832000000,862000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+srd-862,SRD 862–863 MHz · 25 mW ERP,862000000,863000000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+srd-863,SRD 863–865 MHz · 25 mW ERP,863000000,865000000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+eu868,EU868 SRD / LoRa,863000000,870000000,LoRa & IoT,Interface summary,Romania / Region 1,SRD;CEPTSRD;EU2025;ROS2025
+lorawan,LoRaWAN EU863–870,863000000,870000000,LoRa & IoT,Protocol reference,Romania / Region 1,WAN;SRD;RP002105;RP002TABLE;RP002EU
+srd-865,SRD 865–868 MHz · 25 mW ERP,865000000,868000000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+rfid868,UHF RFID,865000000,868000000,Industrial & SRD,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+srd-868-low,SRD 868–868.6 MHz · 25 mW ERP,868000000,868600000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+lorawan-ref-868100000,LoRaWAN EU868 · 868.1 MHz,868100000,868100000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;RP002EU;EU2025
+lorawan-ref-868300000,LoRaWAN EU868 · 868.3 MHz,868300000,868300000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;RP002EU;EU2025
+lorawan-ref-868500000,LoRaWAN EU868 · 868.5 MHz,868500000,868500000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;RP002EU;EU2025
+srd-868-high,SRD 868.7–869.2 MHz · 25 mW ERP,868700000,869200000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+srd-869-highpower,SRD 869.4–869.65 MHz · 500 mW ERP,869400000,869650000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025;ROSRD24
+lorawan-ref-869525000,LoRaWAN EU868 · 869.525 MHz,869525000,869525000,LoRa & IoT,Protocol channel reference,EU regional profile / network-dependent,RP002105;RP002TABLE;RP002EU;EU2025
+meshtastic,Meshtastic EU868 example,869525000,869525000,LoRa & IoT,Community example – verify preset,Romania / Region 1,SRD;CEPTSRD;EU2025;MESHTASTIC;MTSET;MTROUTE
+meshcore,MeshCore EU narrow,869618000,869618000,LoRa & IoT,Community convention,Romania / Region 1,MESH;SRD;EU2025;MCFAQ;MCPACKET;ROSRD24
+srd-869-duty,SRD 869.7–870 MHz · 25 mW ERP,869700000,870000000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+srd-869-lowpower,SRD 869.7–870 MHz · 5 mW ERP,869700000,870000000,Industrial & SRD,EU interface condition,EU harmonisation / check Romanian implementation,EU2025;SRD;ROS2025
+gsm900ul,E-GSM 900 uplink,880000000,915000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+gsm900dl,E-GSM 900 downlink,925000000,960000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+dme,DME / aeronautical radionavigation,960000000,1215000000,Aviation,Technical tuning range,International technical reference,FAADME
+air-mode-s-interrogation,Mode S / SSR interrogation reference,1030000000,1030000000,Aviation,Selected system frequency / span,International reference / national rules apply,MODES1090
+adsb,ADS-B 1090 ES,1090000000,1090000000,Aviation,System centre frequency,International technical reference,MODES1090
+gnss-l5,GNSS L5 / E5,1164000000,1215000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+gnss-gps-l5,GPS L5 / Galileo E5a carrier,1176450000,1176450000,Satellite & navigation,Selected frequency reference,Romania / Region 1,TNABF;EFIS
+gnss-l2,GNSS L2 context,1215000000,1300000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+23cm,23 cm,1240000000,1300000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-1296200000,23cm Narrowband activity centre,1296200000,1296200000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+activity-1296500000,23cm SSTV activity centre,1296500000,1296500000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+activity-1296600000,23cm RTTY / data activity centre,1296600000,1296600000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+activity-1297500000,23cm FM activity centre,1297500000,1297500000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+hydrogen,Hydrogen line / passive band,1400000000,1427000000,Scientific,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+gnss-l1,GNSS L1 / E1,1559000000,1610000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+gnss-gps-l1,GPS L1 / Galileo E1 carrier,1575420000,1575420000,Satellite & navigation,Selected frequency reference,Romania / Region 1,TNABF;EFIS
+lte3ul,1800 MHz cellular uplink,1710000000,1785000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+lte3dl,1800 MHz cellular downlink,1805000000,1880000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+dect,DECT,1880000000,1900000000,Wireless,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+lte1ul,2100 MHz cellular uplink,1920000000,1980000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+lte1dl,2100 MHz cellular downlink,2110000000,2170000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+13cm,13 cm,2300000000,2450000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-2320200000,13cm SSB activity centre,2320200000,2320200000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+lora-24ghz,2.4 GHz LoRa technology,2400000000,2483500000,LoRa & IoT,"Technology range, not authorization",EU ISM band context / verify interface,SEMTECHPORT;LR1121;EU2025
+wifi24,2.4 GHz Wi-Fi / Bluetooth,2400000000,2483500000,Wireless,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+mobile26,2.6 GHz mobile broadband,2500000000,2690000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+radar-s,S-band radar context,2700000000,2900000000,Radar,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+shf,SHF,3000000000,30000000000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+n78,5G NR n78,3300000000,3800000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+9cm,9 cm – regional plan only,3400000000,3475000000,Amateur radio,Regional recommendation only,ITU Region 1 / not established in Romania,VHF2026;ANCOM139
+altimeter,Aircraft radio altimeters,4200000000,4400000000,Aviation,Safety system band,CEPT technical reference,ALT2026
+wifi5a,5 GHz RLAN lower,5150000000,5350000000,Wireless,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+wifi5b,5 GHz RLAN upper,5470000000,5725000000,Wireless,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+5cm,5 cm,5650000000,5850000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-5760200000,5cm Narrowband activity centre,5760200000,5760200000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+wifi6,6 GHz RLAN (EU lower),5945000000,6425000000,Wireless,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+microwave,Microwave fixed links overview,6000000000,42000000000,Fixed & mobile,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+3cm,3 cm,10000000000,10500000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-10368200000,3cm Narrowband activity centre,10368200000,10368200000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+ku,Ku satellite TV downlink,10700000000,12750000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+ku-up,Ku satellite uplink context,13750000000,14500000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+ka-down,Ka satellite downlink context,17700000000,21200000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+12cm,1.2 cm,24000000000,24250000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-24048200000,12cm Narrowband activity centre,24048200000,24048200000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+radar24,24 GHz short-range radar context,24050000000,24250000000,Radar,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+n258,26 GHz mobile broadband (EU),24250000000,27500000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+ka-up,Ka satellite uplink context,27500000000,30000000000,Satellite & navigation,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+ehf,EHF (atlas portion),30000000000,100000000000,Spectrum overview,Physical spectrum,Romania / Region 1,ITU;TNABF;EFIS
+mobile42,42 GHz harmonisation context,40500000000,43500000000,Cellular,Illustrative service range,Romania / Region 1,TNABF;EFIS;5G
+6mm,6 mm,47000000000,47200000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+activity-47088200000,6mm Narrowband activity centre,47088200000,47088200000,Amateur radio,IARU activity reference,ITU Region 1 / national rules apply,VHF2026;ANCOM139
+wigig,60 GHz wireless,57000000000,71000000000,Wireless,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+eband1,E-band fixed links (lower),71000000000,76000000000,Fixed & mobile,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+4mm,4 mm,75500000000,81500000000,Amateur radio,National range / band-plan summary,Romania / Region 1,ROHAM;VHF;ANCOM139;ANCOM139TEXT;CALLBOOK;VHF2026
+autoradar,Automotive radar,76000000000,81000000000,Radar,Illustrative service range,Romania / Region 1,SRD;CEPTSRD;TNABF
+eband2,E-band fixed links (upper),81000000000,86000000000,Fixed & mobile,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU
+passive86,Millimetre-wave passive science context,86000000000,92000000000,Scientific,Illustrative service range,Romania / Region 1,TNABF;EFIS;ITU

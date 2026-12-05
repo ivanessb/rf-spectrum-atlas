@@ -1,0 +1,6 @@
+{
+  "BASE": {"title":"ANCOM Decision 111/2024 — TNABF annex", "url":"https://www.ancom.ro/uploads/forms_files/TNaBF_anexa1710338124.pdf", "note":"Official 354-page annex; only initial text excerpt accessible in this review. Page images and full annex were not available."},
+  "AMEND": {"title":"ANCOM Decision 688/2025 — amendment", "url":"https://legislatie.just.ro/Public/DetaliiDocument/305743", "note":"Effective 1 January 2026. Annex reviewed via a legal text mirror; official endpoint unavailable.", "mirror":"https://latermen.ro/legal/document/4216"},
+  "REPORT": {"title":"ANCOM approval memorandum for Decision 111/2024", "url":"https://www.ancom.ro/uploads/forms_files/Referataprobare_Decizie_TNaBF_1710338124.pdf#page=5", "note":"Official explanatory memorandum, not the full allocation table."},
+  "NEWS": {"title":"ANCOM announcement of updated TNABF", "url":"https://www.ancom.ro/despre-noi/media/comunicate-de-presa/ancom-a-adoptat-editia-actualizata-a-tabelului-national-de-atribuire-a-benzilor-de-frecvente-radio/", "note":"Official announcement, not a row-by-row allocation transcription."}
+}

@@ -1,0 +1,141 @@
+{
+  "rows": [
+    {
+      "id": "ro-20khz",
+      "low_hz": 19950,
+      "high_hz": 20050,
+      "kind": "allocation",
+      "primary": "Standard frequency and time signal",
+      "secondary": "",
+      "use": "NG",
+      "applications": "Inductive and medical applications also listed",
+      "source": "BASE",
+      "locator": "PDF page 4",
+      "effective": "",
+      "review": "text-only"
+    },
+    {
+      "id": "ro-20-70khz",
+      "low_hz": 20050,
+      "high_hz": 70000,
+      "kind": "allocation",
+      "primary": "Fixed; Maritime mobile",
+      "secondary": "",
+      "use": "Unknown",
+      "applications": "Inductive and medical applications also listed",
+      "source": "BASE",
+      "locator": "PDF page 5",
+      "effective": "",
+      "review": "text-only"
+    },
+    {
+      "id": "ro-703-708",
+      "low_hz": 703000000,
+      "high_hz": 708000000,
+      "kind": "application",
+      "primary": "",
+      "secondary": "",
+      "use": "G",
+      "applications": "Broadband public protection and disaster relief (BB-PPDR)",
+      "source": "REPORT",
+      "locator": "Approval memorandum page 5",
+      "effective": "",
+      "review": "official-summary"
+    },
+    {
+      "id": "ro-758-763",
+      "low_hz": 758000000,
+      "high_hz": 763000000,
+      "kind": "application",
+      "primary": "",
+      "secondary": "",
+      "use": "G",
+      "applications": "Broadband public protection and disaster relief (BB-PPDR)",
+      "source": "REPORT",
+      "locator": "Approval memorandum page 5",
+      "effective": "",
+      "review": "official-summary"
+    },
+    {
+      "id": "ro-3600-3760",
+      "low_hz": 3600000000,
+      "high_hz": 3760000000,
+      "kind": "allocation",
+      "primary": "Fixed; Mobile",
+      "secondary": "Fixed-satellite (space-to-Earth)",
+      "use": "NG",
+      "applications": "Mobile broadband; UWB; fixed-satellite earth stations",
+      "source": "AMEND",
+      "locator": "Annex row 1",
+      "effective": "2026-01-01",
+      "review": "legal-text-mirror"
+    },
+    {
+      "id": "ro-3760-3800",
+      "low_hz": 3760000000,
+      "high_hz": 3800000000,
+      "kind": "allocation",
+      "primary": "Fixed; Mobile",
+      "secondary": "Fixed-satellite (space-to-Earth)",
+      "use": "G",
+      "applications": "Mobile broadband; UWB; fixed-satellite earth stations",
+      "source": "AMEND",
+      "locator": "Annex row 2",
+      "effective": "2026-01-01",
+      "review": "legal-text-mirror"
+    },
+    {
+      "id": "ro-5945-6425",
+      "low_hz": 5945000000,
+      "high_hz": 6425000000,
+      "kind": "application",
+      "primary": "",
+      "secondary": "",
+      "use": "Unknown",
+      "applications": "Wireless access systems including RLAN; EU harmonisation reflected in TNABF",
+      "source": "NEWS",
+      "locator": "ANCOM adoption announcement",
+      "effective": "",
+      "review": "official-summary"
+    }
+  ],
+  "sources": {
+    "BASE": {
+      "title": "ANCOM Decision 111/2024 — TNABF annex",
+      "url": "https://www.ancom.ro/uploads/forms_files/TNaBF_anexa1710338124.pdf",
+      "note": "Official 354-page annex; only initial text excerpt accessible in this review. Page images and full annex were not available."
+    },
+    "AMEND": {
+      "title": "ANCOM Decision 688/2025 — amendment",
+      "url": "https://legislatie.just.ro/Public/DetaliiDocument/305743",
+      "note": "Effective 1 January 2026. Annex reviewed via a legal text mirror; official endpoint unavailable.",
+      "mirror": "https://latermen.ro/legal/document/4216"
+    },
+    "REPORT": {
+      "title": "ANCOM approval memorandum for Decision 111/2024",
+      "url": "https://www.ancom.ro/uploads/forms_files/Referataprobare_Decizie_TNaBF_1710338124.pdf#page=5",
+      "note": "Official explanatory memorandum, not the full allocation table."
+    },
+    "NEWS": {
+      "title": "ANCOM announcement of updated TNABF",
+      "url": "https://www.ancom.ro/despre-noi/media/comunicate-de-presa/ancom-a-adoptat-editia-actualizata-a-tabelului-national-de-atribuire-a-benzilor-de-frecvente-radio/",
+      "note": "Official announcement, not a row-by-row allocation transcription."
+    }
+  },
+  "gaps": [
+    [
+      70000,
+      3600000000
+    ],
+    [
+      3800000000,
+      100000000000
+    ]
+  ],
+  "scope": [
+    20000,
+    100000000000
+  ],
+  "review_date": "2026-12-05",
+  "complete": false
+}

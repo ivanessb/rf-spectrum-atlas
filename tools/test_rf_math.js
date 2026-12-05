@@ -1,0 +1,41 @@
+'use strict';
+const assert=require('node:assert/strict');const {calculate:c,ids}=require('../assets/rf-math.js');
+let count=0;const covered=new Set();function test(name,fn){fn();count++;console.log('PASS',name)}
+function near(a,b,t=1e-6){assert.ok(Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`)}
+function model(id,v,expected,t=1e-6){covered.add(id);test(id,()=>{let r=c(id,v);for(const [k,x] of Object.entries(expected))near(r[k],x,t)})}
+model('power',[20,2.15,0,100],{eirp:22.15,erp:20,erpMw:100,maxTxMw:100});
+model('convert',[30],{watts:1,mw:1000});model('watts',[0.001],{dbm:0,mw:1});
+model('voltage',[0,50],{rms:0.22360679775,vpp:0.632455532});
+model('fspl',[1000,1],{loss:92.447783},1e-7);
+model('link',[20,5,5,2,100,-110],{rx:-72,margin:38});
+model('horizon',[100,0,1],{distance:35.695938});
+model('fresnel',[299.792458,1,1],{radius:Math.sqrt(500),clearance:Math.sqrt(500)*.6});
+model('knife',[1000,1,1,0],{v:0,loss:6.032852},1e-5);
+model('antenna',[299.792458],{wavelength:1,half:.5,quarter:.25});
+model('scale',[100,200,40],{length:20,ratio:.5});
+model('vswr',[3],{gamma:.5,returnLoss:6.020599913,reflected:25,mismatch:1.249387366});
+model('impedance',[100,0,50],{gamma:1/3,vswr:2});
+model('coax',[20,20,25,1],{loss:6,output:14,delivered:25.118864315});
+model('quarter',[299.792458,50,200,.8],{z:100,length:.2});
+model('noise',[1e6,290],{dbm:-113.975187194});
+model('sensitivity',[1e6,3,-10],{noise:-110.975187194,sensitivity:-120.975187194});
+model('cascade',[0,3,0,3,0,0],{nf:4.757473836},1e-5);
+model('lmatch',[100,50,100],{q:1,seriesL:79.577471546,shuntC:15.915494309,seriesC:31.830988618,shuntL:159.154943092});
+model('pad',[50,20*Math.log10(2)],{piShunt:150,piSeries:37.5,tSeries:50/3,tShunt:200/3});
+model('lc',[100,100],{mhz:50.329212104});
+model('reactance',[100,100,100],{xl:62.8318530718,xc:-15.9154943092,series:46.9163587626});
+model('duty',[10,60,500],{seconds:360,packets:720});
+model('carson',[2.5,3],{bw:11,index:5/6});
+model('shannon',[1000,0],{bps:1000,efficiency:1});
+model('ppm',[869.618,1],{error:869.618,low:869.617130382,high:869.618869618});
+model('repeater',[145.65,-600],{tx:145.05});
+test('all model IDs covered',()=>assert.deepEqual([...covered].sort(),[...ids].sort()));
+test('ideal matched / short circuit limits',()=>{assert.equal(c('vswr',[1]).returnLoss,Infinity);assert.equal(c('impedance',[0,0,50]).vswr,Infinity);assert.equal(c('impedance',[0,0,50]).reflected,100)});
+test('complex conjugate load reflection magnitude',()=>near(c('impedance',[25,30,50]).gamma,c('impedance',[25,-30,50]).gamma));
+test('L-network impedance verification in both orientations',()=>{const f=100,w=2*Math.PI*f*1e6;for(const [a,b] of [[50,200],[200,50]]){const r=c('lmatch',[f,a,b]);const lo=Math.min(a,b),hi=Math.max(a,b),x=w*r.seriesL*1e-9,bc=w*r.shuntC*1e-12;const g=1/hi;near(g/(g*g+bc*bc),lo);near(-bc/(g*g+bc*bc)+x,0)}});
+test('Pi and T terminated impedance and voltage attenuation',()=>{let z=50,r=c('pad',[z,6]);let parallel=(a,b)=>a*b/(a+b);let lp=parallel(z,r.piShunt),zt=r.piSeries+lp;near(parallel(zt,r.piShunt),z);near(lp/zt,10**(-6/20));let rt=z+r.tSeries,mid=parallel(rt,r.tShunt);near(mid+r.tSeries,z);near(mid/(mid+r.tSeries)*z/rt,10**(-6/20))});
+test('duty zero and 100 percent boundaries',()=>{assert.equal(c('duty',[0,60,500]).packets,0);assert.equal(c('duty',[100,1,500]).packets,120)});
+test('knife edge clear path clamp',()=>assert.equal(c('knife',[868,5,5,-100]).loss,0));
+test('negative frequency / zero resistance / invalid duty / equal match rejected',()=>{for(const [id,v] of [['fspl',[-1,1]],['voltage',[0,0]],['duty',[101,1,1]],['lmatch',[100,50,50]],['quarter',[100,50,100,1.1]],['vswr',[0.99]],['pad',[50,0]],['repeater',[1,-2000]],['noise',[0,290]],['cascade',[1,-1,1,1,1,1]]])assert.throws(()=>c(id,v),RangeError)});
+test('invalid types, unknown ID, non-finite numbers, overflow rejected',()=>{for(const [id,v] of [['watts',['1']],['watts',[NaN]],['watts',[]],['nope',[1]],['convert',[1e9]],['watts',[Infinity]]])assert.throws(()=>c(id,v),RangeError)});
+console.log(`${count} RF engineering tests passed.`);

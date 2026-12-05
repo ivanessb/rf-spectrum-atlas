@@ -1,0 +1,8 @@
+id,low_hz,high_hz,kind,primary,secondary,use,applications,source,locator,effective,review
+ro-20khz,19950,20050,allocation,Standard frequency and time signal,,NG,Inductive and medical applications also listed,BASE,PDF page 4,,text-only
+ro-20-70khz,20050,70000,allocation,Fixed; Maritime mobile,,Unknown,Inductive and medical applications also listed,BASE,PDF page 5,,text-only
+ro-3600-3760,3600000000,3760000000,allocation,Fixed; Mobile,Fixed-satellite (space-to-Earth),NG,Mobile broadband; UWB; fixed-satellite earth stations,AMEND,Annex row 1,2026-01-01,legal-text-mirror
+ro-3760-3800,3760000000,3800000000,allocation,Fixed; Mobile,Fixed-satellite (space-to-Earth),G,Mobile broadband; UWB; fixed-satellite earth stations,AMEND,Annex row 2,2026-01-01,legal-text-mirror
+ro-703-708,703000000,708000000,application,,,G,Broadband public protection and disaster relief (BB-PPDR),REPORT,Approval memorandum page 5,,official-summary
+ro-758-763,758000000,763000000,application,,,G,Broadband public protection and disaster relief (BB-PPDR),REPORT,Approval memorandum page 5,,official-summary
+ro-5945-6425,5945000000,6425000000,application,,,Unknown,Wireless access systems including RLAN; EU harmonisation reflected in TNABF,NEWS,ANCOM adoption announcement,,official-summary

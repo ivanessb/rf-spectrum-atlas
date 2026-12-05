@@ -1,0 +1,17 @@
+(()=>{'use strict';const el=id=>document.getElementById(id);const M=window.LoRaMath;
+const profiles=JSON.parse(el('lora-profiles').textContent);const fmt=(x,n=3)=>Number(x.toFixed(n)).toLocaleString('en-US',{maximumFractionDigits:n});
+function num(id){const v=el(id).value;if(v.trim()==='')throw new RangeError('Enter all numeric fields.');return Number(v)}
+function update(){try{
+ const args={sf:num('lsf'),bw:num('lbw'),cr:num('lcr'),bytes:num('lbytes'),preamble:num('lpre'),crc:el('lcrc').checked,explicit:el('lheader').value==='explicit',ldro:el('lldro').value};
+ const a=M.airtime(args),b=M.budget({seconds:a.seconds,duty:num('lduty'),windowSeconds:3600,txCount:num('lcount')});
+ el('ltoa').textContent=fmt(a.seconds*1000,3)+' ms';el('lsymbol').textContent=fmt(a.symbolMs,4)+' ms';el('lgoodput').textContent=fmt(a.goodputBps,1)+' bit/s';el('lbudget').textContent=fmt(b.packets,0);el('ldetails').textContent=`Payload symbols: ${a.payloadSymbols} · Preamble: ${a.preambleSymbols} · LDRO: ${a.ldro?'on':'off'} · Nominal coded rate: ${fmt(a.nominalBps,1)} bit/s · Equal-size local TX frames per transaction: ${num('lcount')} · Ideal transactions per hour: ${b.exchanges}.`;
+ const arr=[];for(let sf=5;sf<=12;sf++){try{arr.push([sf,M.airtime({...args,sf,ldro:sf<=6?'off':args.ldro}).seconds*1000]);}catch{}}
+ const max=Math.max(...arr.map(x=>x[1]));el('lchart').replaceChildren();for(const [sf,ms] of arr){const row=document.createElement('div');row.className='lora-chart-row';const label=document.createElement('span');label.textContent='SF'+sf;const track=document.createElement('div');track.className='lora-track';const bar=document.createElement('i');bar.style.width=(100*ms/max)+'%';if(sf===args.sf)bar.className='selected';track.append(bar);const val=document.createElement('span');val.textContent=fmt(ms,1)+' ms';row.append(label,track,val);el('lchart').append(row)}
+ el('lerror').textContent='';
+ }catch(e){for(const id of ['ltoa','lsymbol','lgoodput','lbudget'])el(id).textContent='—';el('ldetails').textContent='';el('lchart').replaceChildren();el('lerror').textContent=e.message;}
+ try{const x=M.footprint({center:num('lcenter')*1e6,bw:num('lbw'),lower:num('llower')*1e6,upper:num('lupper')*1e6,ppm:num('lppm')});el('lfootprint').textContent=`${fmt(x.lo/1e6,7)} – ${fmt(x.hi/1e6,7)} MHz nominal · ±${fmt(x.drift,1)} Hz TX error · ${fmt(x.margin,1)} Hz worst-case edge margin. ${x.fits?'Fits this geometric model only.':'Outside the modelled band.'}`;el('lfootprint').dataset.fits=String(x.fits);}catch(e){el('lfootprint').textContent=e.message;delete el('lfootprint').dataset.fits;}
+}
+function applyProfile(){const p=profiles.find(x=>x.id===el('lprofile').value);if(p){el('lsf').value=p.sf;el('lbw').value=p.bw;el('lcr').value=p.cr;el('lcenter').value=p.hz/1e6;const low=p.hz<500e6;el('llower').value=low?433.05:869.4;el('lupper').value=low?434.79:869.65;el('lduty').value=10;}update()}
+el('lprofile').addEventListener('change',applyProfile);document.querySelectorAll('#lora-lab input,#lora-lab select:not(#lprofile)').forEach(x=>x.addEventListener('input',()=>{el('lprofile').value='custom';update()}));
+function filter(){const q=el('loraq').value.trim().toLowerCase(),g=el('loragroup').value;let n=0;document.querySelectorAll('.lora-article-card').forEach(x=>{x.hidden=!!((g&&x.dataset.group!==g)||(q&&!x.textContent.toLowerCase().includes(q)));if(!x.hidden)n++});el('loracount').textContent=n+' matching articles';}
+el('loraq').addEventListener('input',filter);el('loragroup').addEventListener('change',filter);applyProfile();filter();})();

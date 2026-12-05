@@ -1,0 +1,28 @@
+/* Offline synthetic complex-baseband laboratory. No radio I/O. */
+(function(root){'use strict';
+const TAU=2*Math.PI;
+const profiles={cw:[48000,512],am:[48000,512],fm:[48000,512],usb:[48000,512],lsb:[48000,512],fsk:[48000,256],gfsk:[48000,256],bpsk:[48000,256],qpsk:[48000,256],qam:[48000,256],ofdm:[48000,256],css:[250000,128],ft8:[2000,1024],rtty:[8000,512],aprs:[48000,256],dmr:[48000,128],ais:[96000,128],adsb:[8000000,256]};
+function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return (s+.5)/4294967296;};}
+function fft(re,im){const n=re.length;if(n<2||(n&(n-1))||im.length!==n)throw Error('FFT requires equal power-of-two arrays');const r=Float64Array.from(re),q=Float64Array.from(im);for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[r[i],r[j]]=[r[j],r[i]];[q[i],q[j]]=[q[j],q[i]];}}for(let len=2;len<=n;len*=2){for(let i=0;i<n;i+=len)for(let k=0;k<len/2;k++){const a=-TAU*k/len,c=Math.cos(a),s=Math.sin(a),j=i+k,l=j+len/2,x=r[l]*c-q[l]*s,y=r[l]*s+q[l]*c;r[l]=r[j]-x;q[l]=q[j]-y;r[j]+=x;q[j]+=y;}}return {re:r,im:q};}
+function bins(re,im,window='hann'){const n=re.length;if(!['hann','rect'].includes(window))throw Error('Unknown window');let sum=0;const r=new Float64Array(n),q=new Float64Array(n);for(let i=0;i<n;i++){const w=window==='hann'?.5-.5*Math.cos(TAU*i/n):1;sum+=w;r[i]=re[i]*w;q[i]=im[i]*w;}const z=fft(r,q);return Float64Array.from({length:n},(_,i)=>{const j=(i+n/2)%n;return (z.re[j]**2+z.im[j]**2)/sum**2;});}
+function generate(mode,count,snr=30,offset=0,seed=42){if(!Object.hasOwn(profiles,mode)||!Number.isInteger(count)||count<1||count>300000||!Number.isFinite(snr)||snr< -20||snr>80||!Number.isFinite(offset))throw Error('Invalid simulation parameters');const fs=profiles[mode][0];if(Math.abs(offset)>fs*.15)throw Error('Offset exceeds demonstration range');const r=new Float64Array(count),q=new Float64Array(count),random=rng(seed);let phase=0,rate=1200,levels=[-1800,1800],smooth=false;const symbols=[];let ofdmR=[],ofdmQ=[];
+if(mode==='ft8'){rate=6.25;levels=Array.from({length:8},(_,i)=>(i-3.5)*6.25);smooth=true;}if(mode==='rtty'){rate=45.45;levels=[-85,85];}if(mode==='aprs'){rate=1200;levels=[1200,2200];}if(mode==='dmr'){rate=4800;levels=[-1944,-648,648,1944];}if(mode==='ais'){rate=9600;levels=[-2400,2400];smooth=true;}if(mode==='gfsk')smooth=true;
+if(['bpsk','qpsk','qam'].includes(mode))rate=2400;if(mode==='adsb')rate=1e6;
+let last=-1,idx=0,prev=0,cur=0,a=1,b=0;const points=[];
+for(let i=0;i<count;i++){const t=i/fs,sym=Math.floor(t*rate),frac=t*rate-sym;let x=0,y=0;
+if(sym!==last){last=sym;idx=Math.floor(random()*levels.length);prev=cur;cur=levels[idx];if(sym===0)prev=cur;if(mode==='bpsk'){a=random()<.5?-1:1;b=0;}if(mode==='qpsk'){a=(random()<.5?-1:1)/Math.SQRT2;b=(random()<.5?-1:1)/Math.SQRT2;}if(mode==='qam'){a=(2*Math.floor(random()*4)-3)/Math.sqrt(10);b=(2*Math.floor(random()*4)-3)/Math.sqrt(10);} }
+if(mode==='cw'){const on=Math.floor(t/.022)%7;const amp=[0,1,2,4].includes(on)?1:0;x=amp;}
+else if(mode==='am'){x=(1+.7*Math.cos(TAU*1000*t))/1.7;}
+else if(mode==='fm'){const p=2.5*Math.sin(TAU*1000*t);x=Math.cos(p);y=Math.sin(p);}
+else if(mode==='usb'||mode==='lsb'){const s=mode==='usb'?1:-1;x=(Math.cos(TAU*900*t)+.65*Math.cos(TAU*1700*t))/1.65;y=s*(Math.sin(TAU*900*t)+.65*Math.sin(TAU*1700*t))/1.65;}
+else if(['fsk','gfsk','ft8','rtty','aprs','dmr','ais'].includes(mode)){// Smooth transition is a raised-cosine surrogate, not a standardized Gaussian filter.
+const mix=smooth? .5-.5*Math.cos(Math.PI*Math.min(1,frac*3)):1;const f=prev+(cur-prev)*mix;phase+=TAU*f/fs;x=Math.cos(phase);y=Math.sin(phase);}
+else if(['bpsk','qpsk','qam'].includes(mode)){x=a;y=b;}
+else if(mode==='css'){const bw=125000,T=256/bw;const u=t%T;const f=-bw/2+bw*u/T;phase+=TAU*f/fs;x=Math.cos(phase);y=Math.sin(phase);}
+else if(mode==='ofdm'){const block=Math.floor(i/80),k=i%80;if(k===0){ofdmR=[];ofdmQ=[];for(let j=0;j<20;j++){ofdmR.push(random()<.5?-1:1);ofdmQ.push(random()<.5?-1:1);}}const n=(k+48)%64;for(let j=0;j<20;j++){const bin=j<10?j-10:j-9,ang=TAU*bin*n/64;x+=ofdmR[j]*Math.cos(ang)-ofdmQ[j]*Math.sin(ang);y+=ofdmR[j]*Math.sin(ang)+ofdmQ[j]*Math.cos(ang);}x/=Math.sqrt(40);y/=Math.sqrt(40);}
+else if(mode==='adsb'){const inBurst=(sym%160)<112;x=inBurst&&((idx===0&&frac<.5)||(idx===1&&frac>=.5))?1:0;}
+const rot=TAU*offset*t;r[i]=x*Math.cos(rot)-y*Math.sin(rot);q[i]=x*Math.sin(rot)+y*Math.cos(rot);if(['bpsk','qpsk','qam'].includes(mode)&&Math.floor((i+1)*rate/fs)!==sym)points.push(i);}
+let power=0;for(let i=0;i<count;i++)power+=r[i]**2+q[i]**2;power/=count;const sigma=Math.sqrt(power/2/10**(snr/10));const noise=rng(seed^0x9e3779b9);for(let i=0;i<count;i++){const mag=sigma*Math.sqrt(-2*Math.log(noise())),ang=TAU*noise();r[i]+=mag*Math.cos(ang);q[i]+=mag*Math.sin(ang);}return {re:r,im:q,fs,points,power};}
+function analyze(mode,n=512,rows=72,snr=30,offset=0,window='hann',seed=42){if(![128,256,512,1024,2048].includes(n)||!Number.isInteger(rows)||rows<1||rows>128)throw Error('Invalid analysis dimensions');const hop=mode==='css'?n/8:n/2,z=generate(mode,n+(rows-1)*hop,snr,offset,seed),avg=new Float64Array(n),water=[];for(let j=0;j<rows;j++){const a=j*hop,p=bins(z.re.subarray(a,a+n),z.im.subarray(a,a+n),window);water.push(Float64Array.from(p,v=>10*Math.log10(Math.max(v,1e-15))));for(let k=0;k<n;k++)avg[k]+=p[k]/rows;}return {...z,n,hop,water, spectrum:Float64Array.from(avg,v=>10*Math.log10(Math.max(v,1e-15)))};}
+const api={profiles,fft,bins,generate,analyze};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SDR=api;
+})(typeof window!=='undefined'?window:globalThis);

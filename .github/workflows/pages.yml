@@ -1,0 +1,62 @@
+name: Validate and deploy RF Spectrum Atlas
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tools/check_rebuild.py
+      - run: python tools/release.py
+      - run: python tools/validate.py
+      - run: |
+          for test in tools/test_*.py; do python "$test" || exit 1; done
+          for test in tools/test_*.js; do node "$test" || exit 1; done
+          for file in assets/*.js sw.js; do node --check "$file" || exit 1; done
+      - name: Install Chromium test dependencies
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Real browser and offline acceptance
+        run: python tools/browser_http.py
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: python tools/release.py --output /tmp/atlas-pages --base-url "$PAGES_URL"
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/atlas-pages
+      - uses: actions/deploy-pages@v4
+        id: deployment

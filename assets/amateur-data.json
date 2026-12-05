@@ -1,0 +1,2601 @@
+{
+  "legal_reference": "ANCOM 139/2022, not a current authorization determination",
+  "legal_rows": [
+    {
+      "row": 1,
+      "band": "2200m",
+      "low": 135700,
+      "high": 137800,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metric": "ERP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 1"
+    },
+    {
+      "row": 2,
+      "band": "630m",
+      "low": 472000,
+      "high": 479000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "metric": "ERP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 2"
+    },
+    {
+      "row": 3,
+      "band": "160m",
+      "low": 1810000,
+      "high": 1830000,
+      "priority": "Primary",
+      "use": "G(A)/G/NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic. Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 3"
+    },
+    {
+      "row": 4,
+      "band": "160m",
+      "low": 1830000,
+      "high": 1850000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 4"
+    },
+    {
+      "row": 5,
+      "band": "160m",
+      "low": 1850000,
+      "high": 2000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic. Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 5"
+    },
+    {
+      "row": 6,
+      "band": "80m",
+      "low": 3500000,
+      "high": 3800000,
+      "priority": "Primary",
+      "use": "G(A)/G/NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic. Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 6"
+    },
+    {
+      "row": 7,
+      "band": "60m",
+      "low": 5351500,
+      "high": 5366500,
+      "priority": "Secondary",
+      "use": "G(A)/G/NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Individual authorization for this band required. Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 7"
+    },
+    {
+      "row": 8,
+      "band": "40m",
+      "low": 7000000,
+      "high": 7100000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 8"
+    },
+    {
+      "row": 9,
+      "band": "40m",
+      "low": 7100000,
+      "high": 7200000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 9"
+    },
+    {
+      "row": 10,
+      "band": "30m",
+      "low": 10100000,
+      "high": 10150000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic. Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 10"
+    },
+    {
+      "row": 11,
+      "band": "20m",
+      "low": 14000000,
+      "high": 14250000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 11"
+    },
+    {
+      "row": 12,
+      "band": "20m",
+      "low": 14250000,
+      "high": 14350000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 12"
+    },
+    {
+      "row": 13,
+      "band": "17m",
+      "low": 18068000,
+      "high": 18168000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 13"
+    },
+    {
+      "row": 14,
+      "band": "15m",
+      "low": 21000000,
+      "high": 21450000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 14"
+    },
+    {
+      "row": 15,
+      "band": "12m",
+      "low": 24890000,
+      "high": 24990000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 15"
+    },
+    {
+      "row": 16,
+      "band": "10m",
+      "low": 28000000,
+      "high": 29700000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W; section III and applicable procedure, not automatic.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 16"
+    },
+    {
+      "row": 17,
+      "band": "6m",
+      "low": 50000000,
+      "high": 52000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 17"
+    },
+    {
+      "row": 18,
+      "band": "4m",
+      "low": 70000000,
+      "high": 70300000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "metric": "PEP",
+      "note": "Individual authorization for this band required. Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 18"
+    },
+    {
+      "row": 19,
+      "band": "2m",
+      "low": 144000000,
+      "high": 146000000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        400,
+        200,
+        100,
+        50
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W only in 144\u2013144.4 MHz; section III applies.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 19"
+    },
+    {
+      "row": 20,
+      "band": "70cm",
+      "low": 431200000,
+      "high": 432000000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 20"
+    },
+    {
+      "row": 21,
+      "band": "70cm",
+      "low": 432000000,
+      "high": 433050000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Conditional Class I increase up to 1000 W only in 432\u2013432.3 MHz; section III applies.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 21"
+    },
+    {
+      "row": 22,
+      "band": "70cm",
+      "low": 433050000,
+      "high": 434790000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 22"
+    },
+    {
+      "row": 23,
+      "band": "70cm",
+      "low": 434790000,
+      "high": 438000000,
+      "priority": "Primary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 23"
+    },
+    {
+      "row": 24,
+      "band": "70cm",
+      "low": 438000000,
+      "high": 440000000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 24"
+    },
+    {
+      "row": 25,
+      "band": "23cm",
+      "low": 1240000000,
+      "high": 1300000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable. Additional RNSS/Galileo protection restrictions apply; current permitted limits not established here.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 25"
+    },
+    {
+      "row": 26,
+      "band": "13cm",
+      "low": 2300000000,
+      "high": 2335000000,
+      "priority": "Secondary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 26"
+    },
+    {
+      "row": 27,
+      "band": "13cm",
+      "low": 2335000000,
+      "high": 2400000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 27"
+    },
+    {
+      "row": 28,
+      "band": "13cm",
+      "low": 2400000000,
+      "high": 2450000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 28"
+    },
+    {
+      "row": 29,
+      "band": "5cm",
+      "low": 5650000000,
+      "high": 5850000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 29"
+    },
+    {
+      "row": 30,
+      "band": "3cm",
+      "low": 10000000000,
+      "high": 10150000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 30"
+    },
+    {
+      "row": 31,
+      "band": "3cm",
+      "low": 10150000000,
+      "high": 10300000000,
+      "priority": "Secondary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 31"
+    },
+    {
+      "row": 32,
+      "band": "3cm",
+      "low": 10300000000,
+      "high": 10400000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 32"
+    },
+    {
+      "row": 33,
+      "band": "3cm",
+      "low": 10400000000,
+      "high": 10450000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 33"
+    },
+    {
+      "row": 34,
+      "band": "3cm",
+      "low": 10450000000,
+      "high": 10500000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 34"
+    },
+    {
+      "row": 35,
+      "band": "12cm",
+      "low": 24000000000,
+      "high": 24050000000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 35"
+    },
+    {
+      "row": 36,
+      "band": "12cm",
+      "low": 24050000000,
+      "high": 24250000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 36"
+    },
+    {
+      "row": 37,
+      "band": "6mm",
+      "low": 47000000000,
+      "high": 47200000000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 37"
+    },
+    {
+      "row": 38,
+      "band": "4mm",
+      "low": 75500000000,
+      "high": 76000000000,
+      "priority": "Secondary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 38"
+    },
+    {
+      "row": 39,
+      "band": "4mm",
+      "low": 76000000000,
+      "high": 77500000000,
+      "priority": "Secondary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 39"
+    },
+    {
+      "row": 40,
+      "band": "4mm",
+      "low": 77500000000,
+      "high": 78000000000,
+      "priority": "Primary",
+      "use": "NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Subject to licence and applicable interfaces.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 40"
+    },
+    {
+      "row": 41,
+      "band": "4mm",
+      "low": 78000000000,
+      "high": 79000000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 41"
+    },
+    {
+      "row": 42,
+      "band": "4mm",
+      "low": 79000000000,
+      "high": 81000000000,
+      "priority": "Secondary",
+      "use": "G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 42"
+    },
+    {
+      "row": 43,
+      "band": "4mm",
+      "low": 81000000000,
+      "high": 81500000000,
+      "priority": "Secondary",
+      "use": "G/G(A)/NG",
+      "power": [
+        200,
+        100,
+        50,
+        30
+      ],
+      "metric": "PEP",
+      "note": "Shared status: notification or favourable approval of competent authorities under Annex II(5\u20136), as applicable.",
+      "source": "ANCOM139",
+      "locator": "Article I(10), annex II(1), row 43"
+    }
+  ],
+  "repeater_grid": [
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "1",
+      "rx": 29620000,
+      "tx": 29520000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "2",
+      "rx": 29630000,
+      "tx": 29530000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "3",
+      "rx": 29640000,
+      "tx": 29540000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "4",
+      "rx": 29650000,
+      "tx": 29550000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "5",
+      "rx": 29660000,
+      "tx": 29560000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "6",
+      "rx": 29670000,
+      "tx": 29570000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "7",
+      "rx": 29680000,
+      "tx": 29580000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "10m",
+      "profile": "100 kHz",
+      "channel": "8",
+      "rx": 29690000,
+      "tx": 29590000,
+      "offset": -100000,
+      "step": 10000,
+      "source": "HF2020"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV48",
+      "rx": 145600000,
+      "tx": 145000000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV49",
+      "rx": 145612500,
+      "tx": 145012500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV50",
+      "rx": 145625000,
+      "tx": 145025000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV51",
+      "rx": 145637500,
+      "tx": 145037500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV52",
+      "rx": 145650000,
+      "tx": 145050000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV53",
+      "rx": 145662500,
+      "tx": 145062500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV54",
+      "rx": 145675000,
+      "tx": 145075000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV55",
+      "rx": 145687500,
+      "tx": 145087500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV56",
+      "rx": 145700000,
+      "tx": 145100000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV57",
+      "rx": 145712500,
+      "tx": 145112500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV58",
+      "rx": 145725000,
+      "tx": 145125000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV59",
+      "rx": 145737500,
+      "tx": 145137500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV60",
+      "rx": 145750000,
+      "tx": 145150000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV61",
+      "rx": 145762500,
+      "tx": 145162500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV62",
+      "rx": 145775000,
+      "tx": 145175000,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "2m",
+      "profile": "600 kHz",
+      "channel": "RV63",
+      "rx": 145787500,
+      "tx": 145187500,
+      "offset": -600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU705",
+      "rx": 438812500,
+      "tx": 431212500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU706",
+      "rx": 438825000,
+      "tx": 431225000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU707",
+      "rx": 438837500,
+      "tx": 431237500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU708",
+      "rx": 438850000,
+      "tx": 431250000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU709",
+      "rx": 438862500,
+      "tx": 431262500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU710",
+      "rx": 438875000,
+      "tx": 431275000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU711",
+      "rx": 438887500,
+      "tx": 431287500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU712",
+      "rx": 438900000,
+      "tx": 431300000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU713",
+      "rx": 438912500,
+      "tx": 431312500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU714",
+      "rx": 438925000,
+      "tx": 431325000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU715",
+      "rx": 438937500,
+      "tx": 431337500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU716",
+      "rx": 438950000,
+      "tx": 431350000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU717",
+      "rx": 438962500,
+      "tx": 431362500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU718",
+      "rx": 438975000,
+      "tx": 431375000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU719",
+      "rx": 438987500,
+      "tx": 431387500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU720",
+      "rx": 439000000,
+      "tx": 431400000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU721",
+      "rx": 439012500,
+      "tx": 431412500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU722",
+      "rx": 439025000,
+      "tx": 431425000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU723",
+      "rx": 439037500,
+      "tx": 431437500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU724",
+      "rx": 439050000,
+      "tx": 431450000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU725",
+      "rx": 439062500,
+      "tx": 431462500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU726",
+      "rx": 439075000,
+      "tx": 431475000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU727",
+      "rx": 439087500,
+      "tx": 431487500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU728",
+      "rx": 439100000,
+      "tx": 431500000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU729",
+      "rx": 439112500,
+      "tx": 431512500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU730",
+      "rx": 439125000,
+      "tx": 431525000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU731",
+      "rx": 439137500,
+      "tx": 431537500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU732",
+      "rx": 439150000,
+      "tx": 431550000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU733",
+      "rx": 439162500,
+      "tx": 431562500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU734",
+      "rx": 439175000,
+      "tx": 431575000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU735",
+      "rx": 439187500,
+      "tx": 431587500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU736",
+      "rx": 439200000,
+      "tx": 431600000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU737",
+      "rx": 439212500,
+      "tx": 431612500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU738",
+      "rx": 439225000,
+      "tx": 431625000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU739",
+      "rx": 439237500,
+      "tx": 431637500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU740",
+      "rx": 439250000,
+      "tx": 431650000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU741",
+      "rx": 439262500,
+      "tx": 431662500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU742",
+      "rx": 439275000,
+      "tx": 431675000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU743",
+      "rx": 439287500,
+      "tx": 431687500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU744",
+      "rx": 439300000,
+      "tx": 431700000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU745",
+      "rx": 439312500,
+      "tx": 431712500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU746",
+      "rx": 439325000,
+      "tx": 431725000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU747",
+      "rx": 439337500,
+      "tx": 431737500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU748",
+      "rx": 439350000,
+      "tx": 431750000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU749",
+      "rx": 439362500,
+      "tx": 431762500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU750",
+      "rx": 439375000,
+      "tx": 431775000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU751",
+      "rx": 439387500,
+      "tx": 431787500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU752",
+      "rx": 439400000,
+      "tx": 431800000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU753",
+      "rx": 439412500,
+      "tx": 431812500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU754",
+      "rx": 439425000,
+      "tx": 431825000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU755",
+      "rx": 439437500,
+      "tx": 431837500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU756",
+      "rx": 439450000,
+      "tx": 431850000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU757",
+      "rx": 439462500,
+      "tx": 431862500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU758",
+      "rx": 439475000,
+      "tx": 431875000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU759",
+      "rx": 439487500,
+      "tx": 431887500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU760",
+      "rx": 439500000,
+      "tx": 431900000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU761",
+      "rx": 439512500,
+      "tx": 431912500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU762",
+      "rx": 439525000,
+      "tx": 431925000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU763",
+      "rx": 439537500,
+      "tx": 431937500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU764",
+      "rx": 439550000,
+      "tx": 431950000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU765",
+      "rx": 439562500,
+      "tx": 431962500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU766",
+      "rx": 439575000,
+      "tx": 431975000,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "7.6 MHz (RO-clipped)",
+      "channel": "RU767",
+      "rx": 439587500,
+      "tx": 431987500,
+      "offset": -7600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU368",
+      "rx": 434600000,
+      "tx": 433000000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU369",
+      "rx": 434612500,
+      "tx": 433012500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU370",
+      "rx": 434625000,
+      "tx": 433025000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU371",
+      "rx": 434637500,
+      "tx": 433037500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU372",
+      "rx": 434650000,
+      "tx": 433050000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU373",
+      "rx": 434662500,
+      "tx": 433062500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU374",
+      "rx": 434675000,
+      "tx": 433075000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU375",
+      "rx": 434687500,
+      "tx": 433087500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU376",
+      "rx": 434700000,
+      "tx": 433100000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU377",
+      "rx": 434712500,
+      "tx": 433112500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU378",
+      "rx": 434725000,
+      "tx": 433125000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU379",
+      "rx": 434737500,
+      "tx": 433137500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU380",
+      "rx": 434750000,
+      "tx": 433150000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU381",
+      "rx": 434762500,
+      "tx": 433162500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU382",
+      "rx": 434775000,
+      "tx": 433175000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU383",
+      "rx": 434787500,
+      "tx": 433187500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU384",
+      "rx": 434800000,
+      "tx": 433200000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU385",
+      "rx": 434812500,
+      "tx": 433212500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU386",
+      "rx": 434825000,
+      "tx": 433225000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU387",
+      "rx": 434837500,
+      "tx": 433237500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU388",
+      "rx": 434850000,
+      "tx": 433250000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU389",
+      "rx": 434862500,
+      "tx": 433262500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU390",
+      "rx": 434875000,
+      "tx": 433275000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU391",
+      "rx": 434887500,
+      "tx": 433287500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU392",
+      "rx": 434900000,
+      "tx": 433300000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU393",
+      "rx": 434912500,
+      "tx": 433312500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU394",
+      "rx": 434925000,
+      "tx": 433325000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU395",
+      "rx": 434937500,
+      "tx": 433337500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU396",
+      "rx": 434950000,
+      "tx": 433350000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU397",
+      "rx": 434962500,
+      "tx": 433362500,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "1.6 MHz",
+      "channel": "RU398",
+      "rx": 434975000,
+      "tx": 433375000,
+      "offset": -1600000,
+      "step": 12500,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU368",
+      "rx": 434600000,
+      "tx": 432600000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU370",
+      "rx": 434625000,
+      "tx": 432625000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU372",
+      "rx": 434650000,
+      "tx": 432650000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU374",
+      "rx": 434675000,
+      "tx": 432675000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU376",
+      "rx": 434700000,
+      "tx": 432700000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU378",
+      "rx": 434725000,
+      "tx": 432725000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU380",
+      "rx": 434750000,
+      "tx": 432750000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU382",
+      "rx": 434775000,
+      "tx": 432775000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU384",
+      "rx": 434800000,
+      "tx": 432800000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU386",
+      "rx": 434825000,
+      "tx": 432825000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU388",
+      "rx": 434850000,
+      "tx": 432850000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU390",
+      "rx": 434875000,
+      "tx": 432875000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU392",
+      "rx": 434900000,
+      "tx": 432900000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU394",
+      "rx": 434925000,
+      "tx": 432925000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU396",
+      "rx": 434950000,
+      "tx": 432950000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "70cm",
+      "profile": "2 MHz (selected 25 kHz raster)",
+      "channel": "RU398",
+      "rx": 434975000,
+      "tx": 432975000,
+      "offset": -2000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM0",
+      "rx": 1297000000,
+      "tx": 1291000000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM1",
+      "rx": 1297025000,
+      "tx": 1291025000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM2",
+      "rx": 1297050000,
+      "tx": 1291050000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM3",
+      "rx": 1297075000,
+      "tx": 1291075000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM4",
+      "rx": 1297100000,
+      "tx": 1291100000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM5",
+      "rx": 1297125000,
+      "tx": 1291125000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM6",
+      "rx": 1297150000,
+      "tx": 1291150000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM7",
+      "rx": 1297175000,
+      "tx": 1291175000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM8",
+      "rx": 1297200000,
+      "tx": 1291200000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM9",
+      "rx": 1297225000,
+      "tx": 1291225000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM10",
+      "rx": 1297250000,
+      "tx": 1291250000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM11",
+      "rx": 1297275000,
+      "tx": 1291275000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM12",
+      "rx": 1297300000,
+      "tx": 1291300000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM13",
+      "rx": 1297325000,
+      "tx": 1291325000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM14",
+      "rx": 1297350000,
+      "tx": 1291350000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM15",
+      "rx": 1297375000,
+      "tx": 1291375000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM16",
+      "rx": 1297400000,
+      "tx": 1291400000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM17",
+      "rx": 1297425000,
+      "tx": 1291425000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM18",
+      "rx": 1297450000,
+      "tx": 1291450000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "6 MHz",
+      "channel": "RM19",
+      "rx": 1297475000,
+      "tx": 1291475000,
+      "offset": -6000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS1",
+      "rx": 1242025000,
+      "tx": 1270025000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS2",
+      "rx": 1242050000,
+      "tx": 1270050000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS3",
+      "rx": 1242075000,
+      "tx": 1270075000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS4",
+      "rx": 1242100000,
+      "tx": 1270100000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS5",
+      "rx": 1242125000,
+      "tx": 1270125000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS6",
+      "rx": 1242150000,
+      "tx": 1270150000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS7",
+      "rx": 1242175000,
+      "tx": 1270175000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS8",
+      "rx": 1242200000,
+      "tx": 1270200000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS9",
+      "rx": 1242225000,
+      "tx": 1270225000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS10",
+      "rx": 1242250000,
+      "tx": 1270250000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS11",
+      "rx": 1242275000,
+      "tx": 1270275000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS12",
+      "rx": 1242300000,
+      "tx": 1270300000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS13",
+      "rx": 1242325000,
+      "tx": 1270325000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS14",
+      "rx": 1242350000,
+      "tx": 1270350000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS15",
+      "rx": 1242375000,
+      "tx": 1270375000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS16",
+      "rx": 1242400000,
+      "tx": 1270400000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS17",
+      "rx": 1242425000,
+      "tx": 1270425000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS18",
+      "rx": 1242450000,
+      "tx": 1270450000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS19",
+      "rx": 1242475000,
+      "tx": 1270475000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS20",
+      "rx": 1242500000,
+      "tx": 1270500000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS21",
+      "rx": 1242525000,
+      "tx": 1270525000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS22",
+      "rx": 1242550000,
+      "tx": 1270550000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS23",
+      "rx": 1242575000,
+      "tx": 1270575000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS24",
+      "rx": 1242600000,
+      "tx": 1270600000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS25",
+      "rx": 1242625000,
+      "tx": 1270625000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS26",
+      "rx": 1242650000,
+      "tx": 1270650000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS27",
+      "rx": 1242675000,
+      "tx": 1270675000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    },
+    {
+      "band": "23cm",
+      "profile": "28 MHz",
+      "channel": "RS28",
+      "rx": 1242700000,
+      "tx": 1270700000,
+      "offset": 28000000,
+      "step": 25000,
+      "source": "VHF2026"
+    }
+  ]
+}

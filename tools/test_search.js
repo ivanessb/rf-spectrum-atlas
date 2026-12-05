@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {search,normalize}=require('../assets/global-search.js');const context={window:{}};vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../assets/search-index.js'),'utf8'),context);const rows=context.window.ATLAS_SEARCH;let count=0;
+function test(name,fn){fn();count++;console.log('PASS',name)}
+const q=(query,cat)=>search(rows,query,cat);
+test('index all 321 content pages',()=>assert.equal(rows.length,321));
+test('distinct relative links',()=>assert.equal(new Set(rows.map(r=>r.path)).size,rows.length));
+test('frequency range in MHz',()=>assert.ok(q('145.500 MHz').some(r=>r.path==='bands/2m.html')));
+test('equivalent units',()=>assert.deepEqual(q('145500 kHz').map(r=>r.path),q('145.5 MHz').map(r=>r.path)));
+test('exact channel ranks first',()=>assert.ok(q('869.618 MHz')[0].low===q('869.618 MHz')[0].high));
+test('out of spectrum yields no results',()=>assert.equal(q('101 GHz').length,0));
+test('all terms match',()=>assert.ok(q('noise figure').some(r=>r.path.startsWith('tools-rf/'))));
+test('mode article and category',()=>assert.ok(q('FT8','SDR signals').some(r=>r.path.startsWith('signals/'))));
+test('category filter independent',()=>assert.ok(q('','RF calculators').every(r=>r.category==='RF calculators')));
+test('unknown category',()=>assert.equal(q('','nothing').length,0));
+test('case insensitive',()=>assert.deepEqual(q('LoRa').map(r=>r.path),q('lora').map(r=>r.path)));
+test('diacritics',()=>assert.equal(normalize('Fréquence'),'frequence'));
+test('empty text returns full index',()=>assert.equal(q('').length,rows.length));
+test('punctuation is not match-all',()=>assert.equal(q('***').length,0));
+console.log(`${count} search tests passed.`);

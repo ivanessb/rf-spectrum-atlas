@@ -1,0 +1,285 @@
+{
+  "signals": [
+    {
+      "id": "cw",
+      "title": "CW / On-off keying",
+      "group": "Analogue",
+      "clue": "A narrow line that starts and stops in time; abrupt keying can create sidebands.",
+      "model": "Synthetic repeated key pattern, not a Morse message; nominal carrier at zero offset.",
+      "confusion": "A steady carrier, interference or a beacon can look similar. Timing alone is not proof of identity.",
+      "sources": [
+        "IQ",
+        "FFT"
+      ],
+      "related": "bands/2m.html"
+    },
+    {
+      "id": "am",
+      "title": "Amplitude modulation (AM)",
+      "group": "Analogue",
+      "clue": "A centre carrier and symmetric sidebands for real-valued modulation; speech is less regular.",
+      "model": "Single 1 kHz tone, modulation index 0.7, scaled amplitude.",
+      "confusion": "DSB with suppressed carrier, two independent tones, or receiver overload.",
+      "sources": [
+        "IQ",
+        "FFT"
+      ],
+      "related": "bands/airband.html"
+    },
+    {
+      "id": "fm",
+      "title": "Frequency modulation (FM)",
+      "group": "Analogue",
+      "clue": "Multiple symmetric sidebands around a carrier for a periodic tone; instantaneous frequency varies.",
+      "model": "Single 1 kHz modulating tone, peak deviation 2.5 kHz; not speech or broadcast stereo.",
+      "confusion": "FSK, phase modulation or overlapping narrow carriers.",
+      "sources": [
+        "IQ",
+        "FFT"
+      ],
+      "related": "bands/2m.html"
+    },
+    {
+      "id": "usb",
+      "title": "Upper sideband (USB)",
+      "group": "Analogue",
+      "clue": "Energy mainly above the suppressed carrier; speech produces changing asymmetric structure.",
+      "model": "Two positive-frequency tones at +900 and +1700 Hz, no speech.",
+      "confusion": "Independent carriers, mistuning, image rejection failure.",
+      "sources": [
+        "IQ",
+        "FFT"
+      ],
+      "related": "bands/2m.html"
+    },
+    {
+      "id": "lsb",
+      "title": "Lower sideband (LSB)",
+      "group": "Analogue",
+      "clue": "Energy mainly below the suppressed carrier.",
+      "model": "Two negative-frequency tones at −900 and −1700 Hz, no speech.",
+      "confusion": "IQ sign reversal can exchange USB and LSB.",
+      "sources": [
+        "IQ",
+        "FFT"
+      ],
+      "related": "bands/2m.html"
+    },
+    {
+      "id": "fsk",
+      "title": "Binary FSK",
+      "group": "Digital PHY",
+      "clue": "Two frequency states with transitions at symbol boundaries.",
+      "model": "Continuous-phase random binary symbols at 1200 Bd, tones ±1800 Hz.",
+      "confusion": "RTTY and telemetry can share the same visual form.",
+      "sources": [
+        "MOD",
+        "PULSE"
+      ],
+      "related": "lora.html"
+    },
+    {
+      "id": "gfsk",
+      "title": "GFSK-like smoothed FSK",
+      "group": "Digital PHY",
+      "clue": "Two frequency states with smoother transitions and less abrupt spectral spreading.",
+      "model": "Raised-cosine frequency transition surrogate, not actual Gaussian-filtered FSK.",
+      "confusion": "Other continuous-phase FSK variants; inspect timing and shaping.",
+      "sources": [
+        "MOD",
+        "PULSE"
+      ],
+      "related": "lora.html"
+    },
+    {
+      "id": "bpsk",
+      "title": "Binary phase shift keying",
+      "group": "Digital PHY",
+      "clue": "Two antipodal IQ clusters after carrier recovery; spectrum depends on pulse shaping.",
+      "model": "2400 Bd rectangular symbols, no carrier or timing recovery.",
+      "confusion": "OOK and differential phase schemes under noise or phase rotation.",
+      "sources": [
+        "MOD",
+        "PULSE"
+      ],
+      "related": "amateur.html"
+    },
+    {
+      "id": "qpsk",
+      "title": "Quadrature phase shift keying",
+      "group": "Digital PHY",
+      "clue": "Four IQ clusters at equal radius, after timing and phase synchronization.",
+      "model": "2400 Bd independent rectangular symbols, no framing or FEC.",
+      "confusion": "DQPSK, offset QPSK and other four-state modulations.",
+      "sources": [
+        "MOD",
+        "PULSE"
+      ],
+      "related": "amateur.html"
+    },
+    {
+      "id": "qam",
+      "title": "16-QAM",
+      "group": "Digital PHY",
+      "clue": "A 4×4 constellation with multiple amplitude levels; sensitive to noise and gain errors.",
+      "model": "2400 Bd rectangular 16-QAM symbols normalized to unit mean ideal power.",
+      "confusion": "Other QAM orders; constellation is blurred by timing, frequency offset and clipping.",
+      "sources": [
+        "MOD",
+        "PULSE"
+      ],
+      "related": "amateur.html"
+    },
+    {
+      "id": "ofdm",
+      "title": "Orthogonal frequency division multiplexing",
+      "group": "Digital PHY",
+      "clue": "Multiple closely spaced tones; a broad composite spectrum; time-domain peaks.",
+      "model": "20 active QPSK subcarriers, 64 samples plus 16-sample cyclic prefix; not Wi-Fi or LTE framing.",
+      "confusion": "Dense FDM, wideband noise and other multicarrier schemes.",
+      "sources": [
+        "IQ",
+        "MOD",
+        "FFT"
+      ],
+      "related": "bands/wifi24.html"
+    },
+    {
+      "id": "css",
+      "title": "Chirp spread spectrum / LoRa-like",
+      "group": "Digital PHY",
+      "clue": "Sloped traces in waterfall; periodic wrap from upper to lower frequency.",
+      "model": "Repeated unmodulated upchirps, 125 kHz sweep, 256-chip duration (SF8-like); no LoRa symbols, sync or coding.",
+      "confusion": "Radar chirps, other swept signals or other CSS schemes.",
+      "sources": [
+        "CSS",
+        "FFT"
+      ],
+      "related": "lora.html"
+    },
+    {
+      "id": "ft8",
+      "title": "FT8-like eight-tone FSK",
+      "group": "Protocol example",
+      "clue": "Narrow eight-tone pattern; real FT8 uses 6.25 Bd and nominal 50 Hz bandwidth.",
+      "model": "Random eight-state tone sequence at 6.25 Bd and 6.25 Hz spacing; raised-cosine transition surrogate, no FT8 frames or Gaussian filter.",
+      "confusion": "Other weak-signal modes; decode and synchronization are necessary to identify FT8.",
+      "sources": [
+        "FT8",
+        "FFT"
+      ],
+      "related": "amateur.html"
+    },
+    {
+      "id": "rtty",
+      "title": "Amateur RTTY-like FSK",
+      "group": "Protocol example",
+      "clue": "Two tones separated by 170 Hz in a common amateur configuration, with repeated switching.",
+      "model": "Random bits at 45.45 Bd, ±85 Hz about centre; no ITA2 characters or stop bits.",
+      "confusion": "Other FSK systems with similar spacing.",
+      "sources": [
+        "RTTY",
+        "MOD"
+      ],
+      "related": "amateur.html"
+    },
+    {
+      "id": "aprs",
+      "title": "Packet radio / APRS audio-tone example",
+      "group": "Protocol example",
+      "clue": "Two tones at 1200 and 2200 Hz in the common 1200-baud AFSK audio representation.",
+      "model": "Random audio-tone sequence represented as analytic IQ; NOT the FM RF waveform, AX.25 or an APRS packet.",
+      "confusion": "Other Bell-202-like audio data; RF spectrum differs from audio spectrum.",
+      "sources": [
+        "APRS",
+        "MOD"
+      ],
+      "related": "amateur.html"
+    },
+    {
+      "id": "dmr",
+      "title": "DMR-like four-level FSK",
+      "group": "Protocol example",
+      "clue": "Four frequency deviations; real DMR uses 4800 symbols/s and time-slotted bursts.",
+      "model": "Continuous-phase 4FSK at 4800 Bd, deviations ±648 and ±1944 Hz; no standardized filter, slots or voice/data frames.",
+      "confusion": "Other 4FSK systems such as telemetry; distinguish with protocol decoder.",
+      "sources": [
+        "DMR",
+        "MOD"
+      ],
+      "related": "amateur.html"
+    },
+    {
+      "id": "ais",
+      "title": "AIS-like MSK frequency states",
+      "group": "Protocol example",
+      "clue": "AIS uses GMSK at 9600 bit/s; RF bursts appear in marine VHF channels.",
+      "model": "Random two-state frequency sequence, ±2400 Hz at 9600 Bd, smoothed with raised cosine; NOT Gaussian-filtered AIS packets.",
+      "confusion": "Other GMSK and narrowband telemetry.",
+      "sources": [
+        "AIS",
+        "MOD"
+      ],
+      "related": "services.html"
+    },
+    {
+      "id": "adsb",
+      "title": "Mode S / ADS-B-like pulse positions",
+      "group": "Protocol example",
+      "clue": "Short pulses with data represented by early or late positions; real 1090 MHz Mode S uses PPM.",
+      "model": "Synthetic 1 µs bit intervals and 0.5 µs pulses, repeated random bursts; no Mode S preamble or valid messages.",
+      "confusion": "Other pulsed transmissions, overlapping replies and receiver clipping.",
+      "sources": [
+        "ADSB",
+        "FFT"
+      ],
+      "related": "services.html"
+    }
+  ],
+  "sources": {
+    "IQ": [
+      "PySDR — IQ sampling",
+      "https://pysdr.org/content/sampling"
+    ],
+    "FFT": [
+      "PySDR — Frequency domain and waterfall",
+      "https://pysdr.org/content/frequency_domain"
+    ],
+    "MOD": [
+      "PySDR — Digital modulation",
+      "https://pysdr.org/content/digital_modulation"
+    ],
+    "PULSE": [
+      "PySDR — Pulse shaping",
+      "https://pysdr.org/content/pulse_shaping"
+    ],
+    "CSS": [
+      "Semtech — LoRa technology FAQ",
+      "https://www.semtech.com/design-support/faq/p0/P100"
+    ],
+    "FT8": [
+      "WSJT-X — User guide, protocol specifications",
+      "https://wsjt.sourceforge.io/wsjtx-main_en.html"
+    ],
+    "RTTY": [
+      "Wireless Institute of Australia — RTTY",
+      "https://www.wia.org.au/members/digital/rtty/"
+    ],
+    "AIS": [
+      "US Coast Guard — How AIS works",
+      "https://www.navcen.uscg.gov/how-ais-works"
+    ],
+    "ADSB": [
+      "The 1090 MHz Riddle — Mode S and PPM",
+      "https://mode-s.org/1090mhz/content/introduction.html"
+    ],
+    "APRS": [
+      "AMSAT — packet radio Bell 202 context",
+      "https://www.amsat.org/amsat/articles/kd2bd/9k6modem/9k6modem.html"
+    ],
+    "DMR": [
+      "ETSI TS 102 361-1 — DMR air interface, V2.2.1",
+      "https://www.etsi.org/deliver/etsi_TS/102300_102399/10236101/02.02.01_60/ts_10236101v020201p.pdf"
+    ]
+  }
+}

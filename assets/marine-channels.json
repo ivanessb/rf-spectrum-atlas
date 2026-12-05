@@ -1,0 +1,189 @@
+{
+  "scope": "Selected international channel references; not Romanian assignments",
+  "vhf": [
+    {
+      "channel": "01",
+      "ship_hz": 156050000,
+      "coast_hz": 160650000,
+      "use": "Duplex working reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 01"
+    },
+    {
+      "channel": "06",
+      "ship_hz": 156300000,
+      "coast_hz": 156300000,
+      "use": "Intership safety",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 06"
+    },
+    {
+      "channel": "11",
+      "ship_hz": 156550000,
+      "coast_hz": 156550000,
+      "use": "Port operations reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 11"
+    },
+    {
+      "channel": "12",
+      "ship_hz": 156600000,
+      "coast_hz": 156600000,
+      "use": "Port operations reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 12"
+    },
+    {
+      "channel": "13",
+      "ship_hz": 156650000,
+      "coast_hz": 156650000,
+      "use": "Navigation safety / bridge-to-bridge",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 13"
+    },
+    {
+      "channel": "14",
+      "ship_hz": 156700000,
+      "coast_hz": 156700000,
+      "use": "Port operations reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 14"
+    },
+    {
+      "channel": "16",
+      "ship_hz": 156800000,
+      "coast_hz": 156800000,
+      "use": "Distress, safety and calling",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 16"
+    },
+    {
+      "channel": "18",
+      "ship_hz": 156900000,
+      "coast_hz": 161500000,
+      "use": "Duplex working reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 18"
+    },
+    {
+      "channel": "70",
+      "ship_hz": 156525000,
+      "coast_hz": 156525000,
+      "use": "Digital selective calling; no voice",
+      "mode": "DSC",
+      "source": "MARVHF",
+      "locator": "International table, channel 70"
+    },
+    {
+      "channel": "71",
+      "ship_hz": 156575000,
+      "coast_hz": 156575000,
+      "use": "Port operations reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 71"
+    },
+    {
+      "channel": "72",
+      "ship_hz": 156625000,
+      "coast_hz": null,
+      "use": "Intership working reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 72"
+    },
+    {
+      "channel": "73",
+      "ship_hz": 156675000,
+      "coast_hz": 156675000,
+      "use": "Intership / port working reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 73"
+    },
+    {
+      "channel": "74",
+      "ship_hz": 156725000,
+      "coast_hz": 156725000,
+      "use": "Port operations reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 74"
+    },
+    {
+      "channel": "77",
+      "ship_hz": 156875000,
+      "coast_hz": null,
+      "use": "Intership working reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 77"
+    },
+    {
+      "channel": "78",
+      "ship_hz": 156925000,
+      "coast_hz": 161525000,
+      "use": "Duplex working reference",
+      "mode": "FM",
+      "source": "MARVHF",
+      "locator": "International table, channel 78"
+    }
+  ],
+  "gmdss": [
+    {
+      "dsc_hz": 2187500,
+      "voice_carrier_hz": 2182000,
+      "source": "MARHF"
+    },
+    {
+      "dsc_hz": 4207500,
+      "voice_carrier_hz": 4125000,
+      "source": "MARHF"
+    },
+    {
+      "dsc_hz": 6312000,
+      "voice_carrier_hz": 6215000,
+      "source": "MARHF"
+    },
+    {
+      "dsc_hz": 8414500,
+      "voice_carrier_hz": 8291000,
+      "source": "MARHF"
+    },
+    {
+      "dsc_hz": 12577000,
+      "voice_carrier_hz": 12290000,
+      "source": "MARHF"
+    },
+    {
+      "dsc_hz": 16804500,
+      "voice_carrier_hz": 16420000,
+      "source": "MARHF"
+    }
+  ],
+  "navtex": [
+    {
+      "hz": 490000,
+      "role": "Additional national-language service",
+      "source": "NAVTEX"
+    },
+    {
+      "hz": 518000,
+      "role": "International English-language service",
+      "source": "NAVTEX"
+    },
+    {
+      "hz": 4209500,
+      "role": "Additional HF service",
+      "source": "NAVTEX"
+    }
+  ]
+}

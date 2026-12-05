@@ -1,0 +1,16 @@
+'use strict';const assert=require('node:assert/strict'),test=require('node:test'),D=require('../assets/sdr-dsp.js');const near=(a,b,t=1e-8)=>assert.ok(Math.abs(a-b)<t,`${a} != ${b}`);const peak=a=>a.indexOf(Math.max(...a));
+function tone(n,k){return [Array.from({length:n},(_,i)=>Math.cos(2*Math.PI*k*i/n)),Array.from({length:n},(_,i)=>Math.sin(2*Math.PI*k*i/n))];}
+test('FFT agrees with direct complex DFT',()=>{let r=[1,2,-1,3,2,4,0,-2],q=[2,-1,3,0,-3,1,1,0],z=D.fft(r,q);for(let k=0;k<8;k++){let a=0,b=0;for(let i=0;i<8;i++){const t=-2*Math.PI*k*i/8;a+=r[i]*Math.cos(t)-q[i]*Math.sin(t);b+=r[i]*Math.sin(t)+q[i]*Math.cos(t);}near(z.re[k],a);near(z.im[k],b);}});
+test('FFT rejects invalid dimensions',()=>assert.throws(()=>D.fft([1,2,3],[1,2,3])));
+for(const k of [-21,0,21])for(const w of ['hann','rect'])test(`signed bin ${k}, ${w}`,()=>{const p=D.bins(...tone(128,k),w);assert.equal(peak(p),64+k);near(p[64+k],1);});
+test('Hann adjacent coherent-bin power',()=>{const p=D.bins(...tone(128,12));near(p[75],.25);near(p[77],.25);});
+test('AM symmetric sidebands',()=>{const z=D.generate('am',4800,80),p=D.bins(z.re.slice(0,2048),z.im.slice(0,2048));near(p[1024-43],p[1024+43],1e-5);});
+test('USB and LSB signed power',()=>{for(const [m,s] of [['usb',1],['lsb',-1]]){const z=D.analyze(m,1024,4,80);assert.ok((peak(z.spectrum)-512)*s>0);}});
+test('noise level follows requested average SNR',()=>{const a=D.generate('fm',100000,80,0,123),b=D.generate('fm',100000,10,0,123);let p=0;for(let i=0;i<a.re.length;i++)p+=(a.re[i]-b.re[i])**2+(a.im[i]-b.im[i])**2;near(10*Math.log10(a.power/(p/a.re.length)),10,.1);});
+test('seed reproducibility and variability',()=>{const a=D.generate('qpsk',512,10,0,7);assert.deepEqual(a.re,D.generate('qpsk',512,10,0,7).re);assert.notDeepEqual(a.re,D.generate('qpsk',512,10,0,8).re);});
+test('QPSK and 16-QAM symbol sample geometry',()=>{for(const mode of ['qpsk','qam']){const a=D.generate(mode,4800,80);for(const i of a.points){const r=Math.abs(a.re[i]);assert.ok(mode==='qpsk'?Math.abs(r-Math.SQRT1_2)<.001:Math.min(Math.abs(r-1/Math.sqrt(10)),Math.abs(r-3/Math.sqrt(10)))<.001);}}});
+test('CSS sweeps upward before wrap',()=>{const a=D.generate('css',512,80);const f=i=>Math.atan2(a.im[i]*a.re[i-1]-a.re[i]*a.im[i-1],a.re[i]*a.re[i-1]+a.im[i]*a.im[i-1])*a.fs/(2*Math.PI);near(f(100),-62500+125000*100/512,25);assert.ok(f(400)>f(100));});
+test('OFDM cyclic prefix',()=>{const a=D.generate('ofdm',80,80);for(let i=0;i<16;i++){near(a.re[i],a.re[i+64],.001);near(a.im[i],a.im[i+64],.001);}});
+test('PPM one half-symbol pulse per bit in burst',()=>{const a=D.generate('adsb',80,80);for(let i=0;i<10;i++){let p=0;for(let j=0;j<8;j++)p+=a.re[i*8+j]>.5;assert.equal(p,4);}});
+test('invalid inputs',()=>{for(const args of [['no',128],['am',123],['am',512,0],['am',512,1,NaN],['am',512,1,10,999999]])assert.throws(()=>D.analyze(...args));});
+for(const [mode,[fs,n]] of Object.entries(D.profiles))test(`${mode}: finite IQ, spectrum, waterfall and dimensions`,()=>{const a=D.analyze(mode,n,6,30);assert.equal(a.fs,fs);assert.equal(a.re.length,n+5*(mode==='css'?n/8:n/2));assert.equal(a.water.length,6);assert.ok(a.spectrum.every(Number.isFinite));assert.ok(a.water.every(row=>row.length===n&&row.every(Number.isFinite)));assert.ok(a.re.every(Number.isFinite)&&a.im.every(Number.isFinite));assert.ok(a.power>0);});

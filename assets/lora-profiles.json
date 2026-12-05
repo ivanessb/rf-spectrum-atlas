@@ -1,0 +1,38 @@
+{
+  "scope": "Examples only; verify firmware and national rules",
+  "profiles": [
+    {
+      "id": "mc-ro",
+      "name": "MeshCore Romania \u00b7 EU/UK Narrow",
+      "hz": 869618000,
+      "bw": 62500,
+      "sf": 8,
+      "cr": 8,
+      "source": "MESH",
+      "band": "meshcore",
+      "note": "Community recommendation; not an app default guarantee."
+    },
+    {
+      "id": "mt-eu",
+      "name": "Meshtastic EU_868 \u00b7 Long Fast",
+      "hz": 869525000,
+      "bw": 250000,
+      "sf": 11,
+      "cr": 5,
+      "source": "MTSET",
+      "band": "meshtastic",
+      "note": "Documented factory profile reference; verify firmware."
+    },
+    {
+      "id": "mt-433",
+      "name": "Meshtastic EU_433 \u00b7 Long Fast",
+      "hz": 433875000,
+      "bw": 250000,
+      "sf": 11,
+      "cr": 5,
+      "source": "MTSET",
+      "band": "meshtastic433",
+      "note": "SRD equipment restrictions still apply."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+id,name,hz,bw,sf,cr,source,band,note
+mc-ro,MeshCore Romania · EU/UK Narrow,869618000,62500,8,8,MESH,meshcore,Community recommendation; not an app default guarantee.
+mt-eu,Meshtastic EU_868 · Long Fast,869525000,250000,11,5,MTSET,meshtastic,Documented factory profile reference; verify firmware.
+mt-433,Meshtastic EU_433 · Long Fast,433875000,250000,11,5,MTSET,meshtastic433,SRD equipment restrictions still apply.

@@ -1,0 +1,69 @@
+"""Generate SDR educational pages; no dependencies or radio hardware."""
+from pathlib import Path
+from html import escape as e
+import json,re
+from rf_tools_hub import shell
+ROOT=Path(__file__).resolve().parents[1]
+SOURCES={
+'IQ':('PySDR — IQ sampling','https://pysdr.org/content/sampling'),
+'FFT':('PySDR — Frequency domain and waterfall','https://pysdr.org/content/frequency_domain'),
+'MOD':('PySDR — Digital modulation','https://pysdr.org/content/digital_modulation'),
+'PULSE':('PySDR — Pulse shaping','https://pysdr.org/content/pulse_shaping'),
+'CSS':('Semtech — LoRa technology FAQ','https://www.semtech.com/design-support/faq/p0/P100'),
+'FT8':('WSJT-X — User guide, protocol specifications','https://wsjt.sourceforge.io/wsjtx-main_en.html'),
+'RTTY':('Wireless Institute of Australia — RTTY','https://www.wia.org.au/members/digital/rtty/'),
+'AIS':('US Coast Guard — How AIS works','https://www.navcen.uscg.gov/how-ais-works'),
+'ADSB':('The 1090 MHz Riddle — Mode S and PPM','https://mode-s.org/1090mhz/content/introduction.html'),
+'APRS':('AMSAT — packet radio Bell 202 context','https://www.amsat.org/amsat/articles/kd2bd/9k6modem/9k6modem.html'),
+'DMR':('ETSI TS 102 361-1 — DMR air interface, V2.2.1','https://www.etsi.org/deliver/etsi_TS/102300_102399/10236101/02.02.01_60/ts_10236101v020201p.pdf'),
+}
+# ID|name|family|visual clues|model scope|confusions|sources|related
+RAW='''cw|CW / On-off keying|Analogue|A narrow line that starts and stops in time; abrupt keying can create sidebands.|Synthetic repeated key pattern, not a Morse message; nominal carrier at zero offset.|A steady carrier, interference or a beacon can look similar. Timing alone is not proof of identity.|IQ FFT|bands/2m.html
+am|Amplitude modulation (AM)|Analogue|A centre carrier and symmetric sidebands for real-valued modulation; speech is less regular.|Single 1 kHz tone, modulation index 0.7, scaled amplitude.|DSB with suppressed carrier, two independent tones, or receiver overload.|IQ FFT|bands/airband.html
+fm|Frequency modulation (FM)|Analogue|Multiple symmetric sidebands around a carrier for a periodic tone; instantaneous frequency varies.|Single 1 kHz modulating tone, peak deviation 2.5 kHz; not speech or broadcast stereo.|FSK, phase modulation or overlapping narrow carriers.|IQ FFT|bands/2m.html
+usb|Upper sideband (USB)|Analogue|Energy mainly above the suppressed carrier; speech produces changing asymmetric structure.|Two positive-frequency tones at +900 and +1700 Hz, no speech.|Independent carriers, mistuning, image rejection failure.|IQ FFT|bands/2m.html
+lsb|Lower sideband (LSB)|Analogue|Energy mainly below the suppressed carrier.|Two negative-frequency tones at −900 and −1700 Hz, no speech.|IQ sign reversal can exchange USB and LSB.|IQ FFT|bands/2m.html
+fsk|Binary FSK|Digital PHY|Two frequency states with transitions at symbol boundaries.|Continuous-phase random binary symbols at 1200 Bd, tones ±1800 Hz.|RTTY and telemetry can share the same visual form.|MOD PULSE|lora.html
+gfsk|GFSK-like smoothed FSK|Digital PHY|Two frequency states with smoother transitions and less abrupt spectral spreading.|Raised-cosine frequency transition surrogate, not actual Gaussian-filtered FSK.|Other continuous-phase FSK variants; inspect timing and shaping.|MOD PULSE|lora.html
+bpsk|Binary phase shift keying|Digital PHY|Two antipodal IQ clusters after carrier recovery; spectrum depends on pulse shaping.|2400 Bd rectangular symbols, no carrier or timing recovery.|OOK and differential phase schemes under noise or phase rotation.|MOD PULSE|amateur.html
+qpsk|Quadrature phase shift keying|Digital PHY|Four IQ clusters at equal radius, after timing and phase synchronization.|2400 Bd independent rectangular symbols, no framing or FEC.|DQPSK, offset QPSK and other four-state modulations.|MOD PULSE|amateur.html
+qam|16-QAM|Digital PHY|A 4×4 constellation with multiple amplitude levels; sensitive to noise and gain errors.|2400 Bd rectangular 16-QAM symbols normalized to unit mean ideal power.|Other QAM orders; constellation is blurred by timing, frequency offset and clipping.|MOD PULSE|amateur.html
+ofdm|Orthogonal frequency division multiplexing|Digital PHY|Multiple closely spaced tones; a broad composite spectrum; time-domain peaks.|20 active QPSK subcarriers, 64 samples plus 16-sample cyclic prefix; not Wi-Fi or LTE framing.|Dense FDM, wideband noise and other multicarrier schemes.|IQ MOD FFT|bands/wifi24.html
+css|Chirp spread spectrum / LoRa-like|Digital PHY|Sloped traces in waterfall; periodic wrap from upper to lower frequency.|Repeated unmodulated upchirps, 125 kHz sweep, 256-chip duration (SF8-like); no LoRa symbols, sync or coding.|Radar chirps, other swept signals or other CSS schemes.|CSS FFT|lora.html
+ft8|FT8-like eight-tone FSK|Protocol example|Narrow eight-tone pattern; real FT8 uses 6.25 Bd and nominal 50 Hz bandwidth.|Random eight-state tone sequence at 6.25 Bd and 6.25 Hz spacing; raised-cosine transition surrogate, no FT8 frames or Gaussian filter.|Other weak-signal modes; decode and synchronization are necessary to identify FT8.|FT8 FFT|amateur.html
+rtty|Amateur RTTY-like FSK|Protocol example|Two tones separated by 170 Hz in a common amateur configuration, with repeated switching.|Random bits at 45.45 Bd, ±85 Hz about centre; no ITA2 characters or stop bits.|Other FSK systems with similar spacing.|RTTY MOD|amateur.html
+aprs|Packet radio / APRS audio-tone example|Protocol example|Two tones at 1200 and 2200 Hz in the common 1200-baud AFSK audio representation.|Random audio-tone sequence represented as analytic IQ; NOT the FM RF waveform, AX.25 or an APRS packet.|Other Bell-202-like audio data; RF spectrum differs from audio spectrum.|APRS MOD|amateur.html
+dmr|DMR-like four-level FSK|Protocol example|Four frequency deviations; real DMR uses 4800 symbols/s and time-slotted bursts.|Continuous-phase 4FSK at 4800 Bd, deviations ±648 and ±1944 Hz; no standardized filter, slots or voice/data frames.|Other 4FSK systems such as telemetry; distinguish with protocol decoder.|DMR MOD|amateur.html
+ais|AIS-like MSK frequency states|Protocol example|AIS uses GMSK at 9600 bit/s; RF bursts appear in marine VHF channels.|Random two-state frequency sequence, ±2400 Hz at 9600 Bd, smoothed with raised cosine; NOT Gaussian-filtered AIS packets.|Other GMSK and narrowband telemetry.|AIS MOD|services.html
+adsb|Mode S / ADS-B-like pulse positions|Protocol example|Short pulses with data represented by early or late positions; real 1090 MHz Mode S uses PPM.|Synthetic 1 µs bit intervals and 0.5 µs pulses, repeated random bursts; no Mode S preamble or valid messages.|Other pulsed transmissions, overlapping replies and receiver clipping.|ADSB FFT|services.html'''
+DATA=[]
+for line in RAW.splitlines():
+ ident,title,group,clue,model,conf,refs,related=line.split('|')
+ if not (ROOT/related).is_file():related='index.html'
+ DATA.append(dict(id=ident,title=title,group=group,clue=clue,model=model,confusion=conf,sources=refs.split(),related=related))
+
+def lab(mode='css',sub=False):
+ p='../' if sub else './'
+ options=''.join(f'<option value="{d["id"]}" data-model="{e(d["model"],quote=True)}"'+(' selected' if d['id']==mode else '')+f'>{e(d["title"])}</option>' for d in DATA)
+ fft={'cw':512,'am':512,'fm':512,'usb':512,'lsb':512,'fsk':256,'gfsk':256,'bpsk':256,'qpsk':256,'qam':256,'ofdm':256,'css':128,'ft8':1024,'rtty':512,'aprs':256,'dmr':128,'ais':128,'adsb':256}[mode]
+ fftopts=''.join(f'<option'+(' selected' if n==fft else '')+f'>{n}</option>' for n in (128,256,512,1024,2048))
+ return f'''<section class="panel sdr-lab" data-sdr-lab id="sdr-lab"><div class="eyebrow">SYNTHETIC IQ / OFFLINE DSP</div><h2>Interactive signal laboratory</h2><p>Change the modulation, FFT size, window and noise. The plots are computed from generated complex samples, not screenshots or live RF.</p><div class="sdr-controls"><label>Signal<select id="sdr-mode">{options}</select></label><label>FFT size<select id="sdr-fft">{fftopts}</select></label><label>Window<select id="sdr-window"><option value="hann">Hann (periodic)</option><option value="rect">Rectangular</option></select></label><label>Noise: <span id="sdr-snr-label">30 dB</span> SNR<input id="sdr-snr" type="range" min="-20" max="50" value="30" step="1"></label><label>Frequency offset (Hz)<input id="sdr-offset" type="number" min="-37500" max="37500" step="any" value="0"></label></div><p id="sdr-model" class="notice"></p><p id="sdr-stats" class="muted"></p><div class="sdr-plots"><figure><figcaption>Mean FFT-bin power · dBFS (not dBm / Hz)</figcaption><canvas id="sdr-spectrum" width="800" height="240" role="img" aria-label="Mean spectrum"></canvas></figure><figure><figcaption>Waterfall · time increases downward · same span as spectrum</figcaption><canvas id="sdr-waterfall" width="800" height="270" role="img" aria-label="Time-frequency waterfall"></canvas><div class="sdr-heat"></div><small>−90 dBFS <span style="float:right">0 dBFS</span></small></figure><figure><figcaption>First 400 IQ samples · teal I / amber Q · range ±2</figcaption><canvas id="sdr-wave" width="800" height="220" role="img" aria-label="IQ waveforms"></canvas></figure><figure><figcaption>IQ scatter · symbol-end samples for PSK/QAM; equal I/Q scale, range ±2</figcaption><canvas id="sdr-iq" width="800" height="220" role="img" aria-label="IQ scatter plot"></canvas></figure></div><div class="rf-actions"><button id="sdr-new">New noise / symbols</button><button id="sdr-reset">Reset</button><button id="sdr-export">Export synthetic IQ CSV</button></div><p id="sdr-status" role="status"></p><p class="notice">Not a signal decoder, real RF recording, calibrated spectrum analyser or protocol waveform generator. Noise is referenced to the clean record's average power. Hann coherent-gain normalization is for tones, not calibrated PSD. Offset and FFT length affect visibility; short records may not show a complete transmission.</p></section><script defer src="{p}assets/sdr-dsp.js"></script><script defer src="{p}assets/sdr-ui.js"></script>'''
+
+def refs(keys):return '<ul>'+''.join(f'<li><a href="{e(SOURCES[k][1])}">{e(SOURCES[k][0])}</a></li>' for k in keys)+'</ul>'
+def main():
+ dest=ROOT/'signals';dest.mkdir(exist_ok=True)
+ for d in DATA:
+  body=f'<a class="back" href="../sdr.html">← SDR signal atlas</a><div class="eyebrow">{e(d["group"])}</div><h1>{e(d["title"])}</h1><p class="lead">{e(d["clue"])}</p><section class="panel"><h2>What this demonstration actually generates</h2><p>{e(d["model"])}</p><h2>Common look-alikes</h2><p>{e(d["confusion"])}</p><p><a href="../{e(d["related"])}">Related spectrum and operating context →</a></p></section>'+lab(d['id'],True)+'<section class="panel"><h2>Technical references</h2>'+refs(d['sources'])+'</section>'
+  (dest/f'{d["id"]}.html').write_text(shell(d['title'],body,True),encoding='utf-8')
+ cards=''.join(f'<a class="related sdr-entry" data-family="{e(d["group"])}" href="signals/{d["id"]}.html"><b>{e(d["title"])}</b><span>{e(d["group"])}</span><p>{e(d["clue"])}</p></a>' for d in DATA)
+ body=f'''<div class="eyebrow">SIGNAL IDENTIFICATION / v0.8</div><h1>SDR Signal Atlas</h1><p class="lead">Explore {len(DATA)} modulation families and protocol-inspired demonstrations through synthetic IQ, spectrum, waterfall and constellation views.</p><section class="panel"><h2>Signal identification directory</h2><div class="sdr-controls"><label>Search signals<input id="signal-search" type="search" placeholder="FT8, chirp, constellation…"></label><label>Family<select id="signal-family"><option value="">All families</option><option>Analogue</option><option>Digital PHY</option><option>Protocol example</option></select></label></div><p id="signal-count" role="status">{len(DATA)} signals</p><div class="related-grid">{cards}</div></section>{lab()}<section class="panel"><h2>Reading the plots</h2><p>Complex sampling uses I + jQ. Frequency is relative to the tuned centre; negative frequencies are valid complex-baseband offsets. The FFT frequency spacing is Fs/N; increasing N improves bin spacing but lengthens the analysis window. The waterfall is a sequence of FFTs with 50% overlap (87.5% for the chirp demonstration to make the sweep visible). A Hann window reduces leakage at the cost of a wider main lobe. Bin spacing is not the same as the ability to resolve two close signals.</p><p>Start by checking the noise floor, bandwidth, duration and repetition pattern. Compare candidate modulation families, then use an appropriate decoder and authorized signal context. IQ sign, clipping, DC offset, frequency error and sample rate can mislead visual identification. These examples contain no received communications or real station identifiers.</p><h2>References</h2>{refs(SOURCES)}</section><script defer src="assets/sdr-directory.js"></script>'''
+ (ROOT/'sdr.html').write_text(shell('SDR Signal Atlas',body),encoding='utf-8')
+ (ROOT/'assets/sdr-data.json').write_text(json.dumps({'signals':DATA,'sources':SOURCES},ensure_ascii=False,indent=2))
+ for page in ROOT.rglob('*.html'):
+  text=page.read_text();p='../' if page.parent!=ROOT else './';text=re.sub(r'(<nav>)(?!<a href="(?:\.\./|\./)sdr\.html")',r'\1'+f'<a href="{p}sdr.html">SDR signals</a>',text, count=1);text=text.replace('RF Spectrum Atlas · v0.7','RF Spectrum Atlas · v0.8').replace('· v0.7 ·','· v0.8 ·')
+  if page.name=='sources.html':
+   text=re.sub(r'<section class="panel"><h2>SDR signal references</h2>.*?</section>','',text,flags=re.S)
+   text=text.replace('</main>',f'<section class="panel"><h2>SDR signal references</h2><p>Supplementary technical references for the <a href="sdr.html">synthetic signal atlas</a>. DMR reference is an older edition, not a current conformance audit.</p>{refs(SOURCES)}</section></main>')
+  page.write_text(text)
+ print(f'Generated {len(DATA)} signal pages and SDR hub.')
+if __name__=='__main__':main()
