@@ -27,6 +27,21 @@ with TemporaryDirectory() as tmp:
             page.set_default_timeout(15000);errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             assert page.goto(base).status==200
             page.wait_for_selector('.entry');assert page.locator('.entry').count()==221
+            # Shared identity, keyboard scroll regions, and mobile filter disclosure.
+            assert page.locator('.brand-name').inner_text()=='RF Spectrum Atlas'
+            page.wait_for_function("document.querySelector('.brand-symbol')?.complete && document.querySelector('.brand-symbol').naturalWidth>0")
+            assert page.locator('link[rel=icon][type="image/svg+xml"]').count()==1
+            assert page.locator('#entries').get_attribute('tabindex')=='0'
+            assert page.locator('#plot').get_attribute('role')=='region'
+            page.set_viewport_size({'width':390,'height':844})
+            page.wait_for_function("document.querySelector('.filter-toggle').getAttribute('aria-expanded')==='false'")
+            page.locator('.filter-toggle').click()
+            assert page.locator('#categories').is_visible()
+            page.locator('.filter-toggle').click()
+            assert not page.locator('#categories').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.set_viewport_size({'width':1440,'height':1000})
+            page.wait_for_function("!document.getElementById('service-filter-body').hidden")
             # Spectrum viewport: lossless overlap lanes, linear and logarithmic zoom, pan and drag.
             assert page.locator('#plot a').count()==221
             assert page.locator('.spectrum-body').get_attribute('aria-label').startswith('Logarithmic')
@@ -91,6 +106,7 @@ with TemporaryDirectory() as tmp:
             page.wait_for_selector('.doc-links a[aria-current="page"]')
             assert page.locator('.doc-links a').count()==221
             assert page.locator('.doc-links a[aria-current="page"]').inner_text()=='2 m'
+            assert page.locator('.top nav a[aria-current="location"]').get_attribute('href')=='../index.html'
             page.locator('.doc-filter').fill('70 cm')
             assert page.locator('.doc-links li:visible').count()>=1
             page.locator('.doc-filter').fill('')
