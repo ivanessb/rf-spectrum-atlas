@@ -61,6 +61,8 @@ def prepare(root,base=None):
     seo_title=title+' | RF Spectrum Atlas'
    # Keep original page titles in the internal search index across staged rebuilds.
    head=head.replace('<!-- /release:head -->','<meta name="robots" content="index, follow"><meta property="og:site_name" content="RF Spectrum Atlas"><!-- /release:head -->')
+   if rel=='index.html':
+    head=head.replace('<!-- /release:head -->','<meta name="google-site-verification" content="uxo8fGEOjAoutHHMUZQE-I7_sTaaLUSab9UQsCxgpb0" /><!-- /release:head -->')
    if b or rel=='index.html':
     head=head.replace('<meta property="og:title" content="'+escape(title,quote=True)+'">','<meta property="og:title" content="'+escape(seo_title,quote=True)+'">')
     # Replace only the staged document title; recover it from source metadata below on repeated preparation.
