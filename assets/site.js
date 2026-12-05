@@ -25,6 +25,8 @@ navigator.serviceWorker.register(workerURL,{updateViaCache:'none'}).then(reg=>{
  const match=location.pathname.match(pattern)||canonical?.getAttribute('href')?.match(pattern);
  if(!main||!match)return;
  const [,dir,file]=match,group=groups[dir],current=dir+'/'+file;
+ const navItem=[...document.querySelectorAll('.top nav a')].find(a=>a.getAttribute('href')==='../'+group[1]);
+ navItem?.setAttribute('aria-current','location');
  const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
  const link=(href,text)=>{const a=make('a','',text);a.href=href;return a};
  const wrap=make('div','doc-layout'),sidebar=make('aside','doc-sidebar'),toc=make('aside','doc-toc');
@@ -58,4 +60,25 @@ navigator.serviceWorker.register(workerURL,{updateViaCache:'none'}).then(reg=>{
   if(pager.childElementCount)main.append(pager);
  }
  if(Array.isArray(window.ATLAS_SEARCH))populate();else{const script=make('script');script.src='../assets/search-index.js';script.onload=populate;script.onerror=()=>{status.textContent='Article index unavailable. Use the section overview.'};document.head.append(script)}
+})();
+
+/* Keyboard-accessible scroll regions and compact mobile filters. */
+(()=>{'use strict';
+ const containers=document.querySelectorAll('.table-scroll,.ham-table-scroll,#entries,#plot');
+ for(const el of containers){
+  el.tabIndex=0;el.setAttribute('role','region');
+  const title=el.id==='entries'?'Frequency catalogue':el.id==='plot'?'Scrollable spectrum chart':el.closest('section')?.querySelector('h2')?.textContent.trim();
+  el.setAttribute('aria-label',title||'Scrollable data table');
+ }
+ for(const th of document.querySelectorAll('thead th:not([scope])'))if(!th.hasAttribute('colspan')&&!th.hasAttribute('rowspan'))th.scope='col';
+ const filters=document.querySelector('.workspace>.filters');
+ if(!filters)return;
+ const head=filters.querySelector('.filter-head');if(!head)return;
+ const body=document.createElement('div');body.id='service-filter-body';
+ while(head.nextSibling)body.append(head.nextSibling);filters.append(body);
+ const button=document.createElement('button');button.type='button';button.className='filter-toggle';button.setAttribute('aria-controls',body.id);head.append(button);
+ const media=window.matchMedia('(max-width: 850px)');
+ const set=open=>{body.hidden=!open;button.setAttribute('aria-expanded',String(open));button.textContent=open?'Hide filters':'Show filters'};
+ const sync=()=>set(!media.matches);sync();button.addEventListener('click',()=>set(body.hidden));
+ if(media.addEventListener)media.addEventListener('change',sync);else media.addListener(sync);
 })();
