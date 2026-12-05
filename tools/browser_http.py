@@ -27,6 +27,13 @@ with TemporaryDirectory() as tmp:
             page.set_default_timeout(15000);errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             assert page.goto(base).status==200
             page.wait_for_selector('.entry');assert page.locator('.entry').count()==221
+            assert page.locator('.catalogue-table tbody tr').count()==221
+            assert page.locator('th[aria-sort="ascending"] button').get_attribute('data-sort')=='low'
+            page.locator('button[data-sort="low"]').click()
+            assert page.locator('th[aria-sort="descending"] button').get_attribute('data-sort')=='low'
+            assert page.locator('.catalogue-table tbody tr').first.locator('.frequency').first.inner_text()=='86 GHz'
+            page.locator('button[data-sort="title"]').click()
+            assert page.locator('th[aria-sort="ascending"] button').get_attribute('data-sort')=='title'
             # Theme follows browser preference by default; manual choices persist.
             page.emulate_media(color_scheme='dark')
             page.wait_for_function("document.documentElement.dataset.theme === 'dark'")
