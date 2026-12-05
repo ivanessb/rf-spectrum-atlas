@@ -27,6 +27,19 @@ with TemporaryDirectory() as tmp:
             page.set_default_timeout(15000);errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             assert page.goto(base).status==200
             page.wait_for_selector('.entry');assert page.locator('.entry').count()==221
+            # Theme follows browser preference by default; manual choices persist.
+            page.emulate_media(color_scheme='dark')
+            page.wait_for_function("document.documentElement.dataset.theme === 'dark'")
+            assert page.locator('#theme').input_value()=='auto'
+            page.emulate_media(color_scheme='light')
+            page.wait_for_function("document.documentElement.dataset.theme === 'light'")
+            page.locator('#theme').select_option('dark')
+            page.reload();assert page.locator('#theme').input_value()=='dark'
+            assert page.locator('html').get_attribute('data-theme')=='dark'
+            page.goto(base+'search.html');assert page.locator('#theme').input_value()=='dark'
+            page.locator('#theme').select_option('auto')
+            assert page.locator('html').get_attribute('data-theme')=='light'
+            page.goto(base);assert page.locator('#theme').input_value()=='auto'
             page.locator('#none').click();page.locator('#categories input[value="Amateur radio"]').check()
             page.locator('#search').fill('145.500 MHz');page.locator('#share').click()
             page.wait_for_function("document.getElementById('shareStatus').textContent.includes('copied')")
