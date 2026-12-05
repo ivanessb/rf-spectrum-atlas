@@ -27,6 +27,38 @@ with TemporaryDirectory() as tmp:
             page.set_default_timeout(15000);errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
             assert page.goto(base).status==200
             page.wait_for_selector('.entry');assert page.locator('.entry').count()==221
+            # Spectrum viewport: lossless overlap lanes, linear and logarithmic zoom, pan and drag.
+            assert page.locator('#plot a').count()==221
+            assert page.locator('.spectrum-body').get_attribute('aria-label').startswith('Logarithmic')
+            page.locator('#start').fill('430 MHz');page.locator('#end').fill('440 MHz');page.locator('#apply').click()
+            assert page.locator('.spectrum-body').get_attribute('aria-label').startswith('Linear')
+            assert page.locator('#plot a').count()==page.locator('.entry').count()==22
+            assert page.evaluate("""()=>{const lanes=new Map();for(const e of document.querySelectorAll('.spectrum-band')){const y=e.y.baseVal.value,x=e.x.baseVal.value,w=e.width.baseVal.value;if(!lanes.has(y))lanes.set(y,[]);lanes.get(y).push([x,x+w]);}return [...lanes.values()].every(row=>row.sort((a,b)=>a[0]-b[0]).every((v,i)=>!i||v[0]>=row[i-1][1]));}""")
+            page.locator('#zoomIn').click();assert page.locator('#start').input_value()=='432.5 MHz';assert page.locator('#end').input_value()=='437.5 MHz'
+            page.locator('#panRight').click();assert page.locator('#start').input_value()=='433.75 MHz';assert page.locator('#end').input_value()=='438.75 MHz'
+            page.locator('#axisScale').select_option('log');assert page.locator('.spectrum-body').get_attribute('aria-label').startswith('Logarithmic')
+            page.locator('#axisScale').select_option('linear');page.locator('#start').fill('430 MHz');page.locator('#end').fill('440 MHz');page.locator('#apply').click()
+            page.locator('#plot').scroll_into_view_if_needed()
+            def point(f):
+                return page.locator('.spectrum-body').evaluate("(el,f)=>{const p=el.createSVGPoint();p.x=190+810*f;p.y=42;const q=p.matrixTransform(el.getScreenCTM());return [q.x,q.y]}",f)
+            a,b=point(.2),point(.8);page.mouse.move(*a);page.mouse.down();page.mouse.move(*b,steps=6);page.mouse.up()
+            def assert_mhz(lo,hi):
+                # Pointer coordinates are limited by browser/device pixel precision.
+                def mhz(id): return float(page.locator('#'+id).input_value().split()[0])
+                assert abs(mhz('start')-lo)<.025 and abs(mhz('end')-hi)<.025
+            assert_mhz(432,438)
+            page.locator('#dragMode').select_option('pan');page.locator('#plot').scroll_into_view_if_needed()
+            a,b=point(.5),point(.25);page.mouse.move(*a);page.mouse.down();page.mouse.move(*b,steps=6);page.mouse.up()
+            assert_mhz(433.5,439.5)
+            page.locator('#dragMode').select_option('select');page.locator('#plot').scroll_into_view_if_needed()
+            previous=page.locator('#rangeLabel').inner_text()
+            a=point(.25);page.mouse.move(*a);page.keyboard.down('Shift');page.mouse.wheel(0,-120);page.wait_for_function("old=>document.getElementById('rangeLabel').textContent!==old",arg=previous);page.keyboard.up('Shift')
+            assert_mhz(434,438)
+            page.locator('#start').fill('20 kHz');page.locator('#end').fill('21 kHz');page.locator('#apply').click();page.locator('#panLeft').click()
+            assert page.locator('#rangeLabel').inner_text()=='20 kHz — 21 kHz'
+            page.locator('#start').fill('99 GHz');page.locator('#end').fill('100 GHz');page.locator('#apply').click();page.locator('#panRight').click()
+            assert page.locator('#rangeLabel').inner_text()=='99 GHz — 100 GHz'
+            page.locator('#axisScale').select_option('auto');page.locator('#reset').click()
             assert page.locator('.catalogue-table tbody tr').count()==221
             assert page.locator('th[aria-sort="ascending"] button').get_attribute('data-sort')=='low'
             page.locator('button[data-sort="low"]').click()
