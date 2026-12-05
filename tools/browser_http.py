@@ -55,6 +55,32 @@ with TemporaryDirectory() as tmp:
             assert page.locator('#categories input:checked').count()==1
             page.locator('.entry[href="bands/2m.html"]').click();page.wait_for_url('**/bands/2m.html')
             assert page.locator('.segment-legend').count()==1
+            # Handbook navigation: section index and stable heading anchors.
+            page.wait_for_selector('.doc-links a[aria-current="page"]')
+            assert page.locator('.doc-links a').count()==221
+            assert page.locator('.doc-links a[aria-current="page"]').inner_text()=='2 m'
+            page.locator('.doc-filter').fill('70 cm')
+            assert page.locator('.doc-links li:visible').count()>=1
+            page.locator('.doc-filter').fill('')
+            assert page.locator('.doc-links li:visible').count()==221
+            anchor=page.locator('.doc-heading-links a').first.get_attribute('href')
+            assert page.locator(anchor).count()==1
+            page.locator('.doc-heading-links a').first.click()
+            assert page.evaluate('location.hash')==anchor
+            for path,count in [('lora/phy.html',24),('allocations/ro-20khz.html',7),('modes/ft8.html',16),('signals/qpsk.html',18),('tools-rf/cascade.html',27)]:
+                assert page.goto(base+path).status==200
+                page.wait_for_selector('.doc-links a[aria-current="page"]')
+                assert page.locator('.doc-links a').count()==count
+                assert page.locator('.doc-heading-links a').count()>=1
+            page.set_viewport_size({'width':390,'height':844})
+            page.goto(base+'bands/2m.html')
+            assert not page.locator('.doc-sidebar details').evaluate('(el)=>el.open')
+            assert not page.locator('.doc-toc details').evaluate('(el)=>el.open')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.locator('.doc-sidebar summary').click()
+            page.wait_for_selector('.doc-links a[aria-current="page"]')
+            page.set_viewport_size({'width':1440,'height':1000})
+            page.goto(base+'bands/2m.html')
             page.locator('nav a[href="../search.html"]').click();page.wait_for_url('**/search.html')
             page.locator('#global-query').fill('FT8');page.locator('#global-category').select_option('SDR signals')
             page.reload();assert page.locator('#global-query').input_value()=='FT8';assert page.locator('#global-category').input_value()=='SDR signals'
@@ -66,6 +92,8 @@ with TemporaryDirectory() as tmp:
             page.goto(base+'search.html?'+urlencode({'q':'145.500 MHz'}));assert page.locator('.search-hit[href="bands/2m.html"]').count()==1
             page.locator('.search-hit[href="bands/2m.html"]').click();page.wait_for_url('**/bands/2m.html')
             assert page.locator('.segment-legend').count()==1
+            page.wait_for_selector('.doc-links a[aria-current="page"]')
+            assert page.locator('.doc-links a').count()==221
             page.goto(base+'calculators.html');assert page.locator('h1').count()==1
             page.goto(base);assert page.locator('.entry').count()==221
             ctx.set_offline(False);assert not errors,errors
