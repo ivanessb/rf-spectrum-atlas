@@ -122,6 +122,25 @@ with TemporaryDirectory() as tmp:
             assert 'Source 300 Ω' in page.locator('.rf-schematic').inner_text()
             page.set_viewport_size({'width':390,'height':844})
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            # SDR workbench: FFT marker follows bin index, pointer and FFT changes.
+            page.goto(base+'sdr.html')
+            assert page.locator('.sdr-workbench').count()==1
+            page.locator('#sdr-mode').select_option('css')
+            slider=page.locator('.sdr-marker input')
+            assert slider.input_value()=='64'
+            assert 'Marker 0 Hz' in page.locator('.sdr-marker-readout').inner_text()
+            slider.focus();slider.press('Home')
+            assert 'Marker -125 kHz' in page.locator('.sdr-marker-readout').inner_text()
+            slider.press('End')
+            assert 'Marker 123.05 kHz' in page.locator('.sdr-marker-readout').inner_text()
+            c=page.locator('#sdr-spectrum');c.scroll_into_view_if_needed();box=c.bounding_box()
+            c.click(position={'x':box['width']*(58+724*.5)/800,'y':box['height']*.4})
+            assert 'Marker 0 Hz' in page.locator('.sdr-marker-readout').inner_text()
+            page.locator('#sdr-fft').select_option('256')
+            assert slider.input_value()=='128'
+            assert 'Marker 0 Hz' in page.locator('.sdr-marker-readout').inner_text()
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.set_viewport_size({'width':390,'height':844})
             page.goto(base+'bands/2m.html')
             assert not page.locator('.doc-sidebar details').evaluate('(el)=>el.open')
@@ -144,6 +163,8 @@ with TemporaryDirectory() as tmp:
             assert page.locator('.segment-legend').count()==1
             page.wait_for_selector('.doc-links a[aria-current="page"]')
             assert page.locator('.doc-links a').count()==221
+            page.goto(base+'signals/qpsk.html');assert page.locator('.sdr-workbench').count()==1
+            assert 'generated' in page.locator('#sdr-status').inner_text()
             page.goto(base+'calculators.html');assert page.locator('h1').count()==1
             page.goto(base);assert page.locator('.entry').count()==221
             ctx.set_offline(False);assert not errors,errors
