@@ -1,0 +1,3 @@
+# Generated CSV exports use Python csv's CRLF record terminator.
+# Preserve identical checkout bytes across platforms for rebuild and PWA hashing.
+assets/*.csv text eol=crlf
