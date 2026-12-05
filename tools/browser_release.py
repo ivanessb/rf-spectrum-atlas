@@ -17,7 +17,7 @@ with sync_playwright() as p:
  page.locator('#global-query').fill('<img src=x onerror=alert(1)>');assert page.locator('.search-hit').count()==0
  page.locator('#global-category').select_option('');page.locator('#global-query').fill('noise figure');assert page.locator('.search-hit').count()>1
  page.screenshot(path=str(ROOT.parent/'rf-atlas-v09-search.png'))
- page.locator('#theme').click();assert page.locator('html').get_attribute('data-theme')=='light';assert page.locator('#theme').get_attribute('aria-pressed')=='true'
+ page.locator('#theme').select_option('light');assert page.locator('html').get_attribute('data-theme')=='light';assert page.locator('#theme').input_value()=='light'
  page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');page.screenshot(path=str(ROOT.parent/'rf-atlas-v09-mobile.png'))
  page.set_viewport_size({'width':1440,'height':1000});page.set_content(inline(ROOT/'index.html'));assert page.locator('nav a[href="./search.html"]').count()==1;assert page.locator('.entry').count()==221;page.screenshot(path=str(ROOT.parent/'rf-atlas-v09-home.png'))
  assert not errors,errors;b.close();print('Release browser PASS: search, pagination, frequency, category, text injection, theme, mobile, catalogue navigation (inlined assets).')
