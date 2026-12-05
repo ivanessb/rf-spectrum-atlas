@@ -47,6 +47,28 @@ class ReleaseTests(unittest.TestCase):
      self.ids.add(a['id'])
   for p in pages(self.dest):
    parser=Audit();parser.feed(p.read_text());self.assertEqual(parser.h1,1,p);self.assertFalse(parser.duplicates,p);self.assertFalse(parser.missing_alt,p)
+ def test_public_crawlable_directory(self):
+  class Directory(HTMLParser):
+   def __init__(self):super().__init__();self.links=[]
+   def handle_starttag(self,tag,attrs):
+    if tag=='a':self.links.append(dict(attrs).get('href'))
+  page=(self.dest/'index.html').read_text()
+  directory=page.split('<!-- seo:directory -->')[1].split('<!-- /seo:directory -->')[0]
+  parser=Directory();parser.feed(directory)
+  expected={p.relative_to(self.dest).as_posix() for p in pages(self.dest)}-{'index.html','search.html'}
+  self.assertEqual(len(parser.links),len(expected))
+  self.assertEqual(set(parser.links),expected)
+  self.assertIn('href="bands/2m.html"',directory)
+ def test_public_seo_metadata(self):
+  base='https://example.invalid/rf-spectrum-atlas/'
+  for p in pages(self.dest):
+   rel=p.relative_to(self.dest).as_posix()
+   s=p.read_text()
+   self.assertIn('<meta name="robots" content="index, follow">',s,p)
+   self.assertIn('<link rel="canonical" href="'+base+('' if rel=='index.html' else rel)+'">',s,p)
+  self.assertIn('<title>RF Spectrum Atlas – Radio Frequency Bands, 20 kHz to 100 GHz</title>',(self.dest/'index.html').read_text())
+  self.assertIn('<title>2 m (144 MHz – 146 MHz) | RF Spectrum Atlas</title>',(self.dest/'bands/2m.html').read_text())
+  self.assertIn('Sitemap: '+base+'sitemap.xml',(self.dest/'robots.txt').read_text())
  def test_preview_coverage_notice(self):
   page=(self.dest/'index.html').read_text();self.assertIn('Preview release · curated data, not a complete allocation register.',page);self.assertEqual(page.count('<!-- release:coverage -->'),1)
 
