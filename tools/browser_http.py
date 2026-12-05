@@ -104,6 +104,24 @@ with TemporaryDirectory() as tmp:
                 page.wait_for_selector('.doc-links a[aria-current="page"]')
                 assert page.locator('.doc-links a').count()==count
                 assert page.locator('.doc-heading-links a').count()>=1
+            # Live RF workbench: schematic values follow inputs and reset.
+            page.goto(base+'tools-rf/cascade.html')
+            assert page.locator('.rf-bench').count()==1
+            assert 'Total gain 32 dB' in page.locator('.rf-schematic').inner_text()
+            page.locator('.rf-fields input').first.fill('20')
+            assert page.locator('[data-output="gain"]').inner_text()=='37'
+            assert 'Total gain 37 dB' in page.locator('.rf-schematic').inner_text()
+            page.locator('.rf-fields input').first.fill('')
+            assert page.locator('.rf-error').is_visible()
+            assert page.locator('.rf-schematic svg text').count()==0
+            page.locator('.rf-reset').click()
+            assert 'Total gain 32 dB' in page.locator('.rf-schematic').inner_text()
+            page.goto(base+'tools-rf/lmatch.html')
+            assert 'higher resistance side' in page.locator('.rf-schematic').inner_text()
+            page.locator('.rf-fields input').nth(1).fill('300')
+            assert 'Source 300 Ω' in page.locator('.rf-schematic').inner_text()
+            page.set_viewport_size({'width':390,'height':844})
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             page.set_viewport_size({'width':390,'height':844})
             page.goto(base+'bands/2m.html')
             assert not page.locator('.doc-sidebar details').evaluate('(el)=>el.open')
